@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yingde Sweet Potato · Game Park</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* ===== 全局重置 & 导航 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 头部导航 ===== */
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+
+        /* ===== 游戏页面专属样式 ===== */
+        .game-page-wrapper {
+            max-width: 1200px;
+            margin: 30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+        .page-title h2 {
+            font-size: 34px;
+            color: #5a3e2b;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+        .page-title p {
+            color: #8b6b4f;
+            font-size: 16px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== 游戏卡片 ===== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            margin-top: 10px;
+        }
+
+        .game-card {
+            background: #fffbf7;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(90, 50, 20, 0.10);
+            overflow: hidden;
+            border: 1px solid #f0dcc8;
+            display: flex;
+            flex-direction: column;
+        }
+        .game-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 36px rgba(90, 50, 20, 0.12);
+            transition: 0.25s;
+        }
+
+        .game-header {
+            background: #d9b382;
+            padding: 12px 18px;
+            color: #2d1c0e;
+            font-weight: 700;
+            font-size: 1.0rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #b58b5e;
+        }
+        .game-header .icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .game-body {
+            padding: 16px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rules-box {
+            background: #f5ede4;
+            padding: 8px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: #3d2819;
+            border-left: 5px solid #b58b5e;
+            line-height: 1.6;
+        }
+        .rules-box strong {
+            color: #7a4f2b;
+        }
+
+        .play-area {
+            background: #fcf6ef;
+            border-radius: 18px;
+            padding: 14px 12px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #dbbd9f;
+            position: relative;
+        }
+
+        .btn-start-game {
+            background: #8b5e3c;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 10px 28px;
+            border-radius: 60px;
+            box-shadow: 0 5px 0 #4f321e;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            letter-spacing: 1px;
+            border: 1px solid #a77a54;
+        }
+        .btn-start-game:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #4f321e;
+        }
+        .btn-start-game.hidden {
+            display: none;
+        }
+
+        .game-content {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .game-content.active {
+            display: flex;
+        }
+
+        .feedback-msg {
+            font-size: 0.85rem;
+            min-height: 1.8rem;
+            color: #4d2e1e;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .reset-btn {
+            background: #c9ad8a;
+            border: none;
+            padding: 3px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #2d1c0e;
+            cursor: pointer;
+            border: 1px solid #b08863;
+            font-size: 0.8rem;
+            transition: 0.15s;
+        }
+        .reset-btn:hover {
+            background: #b58b5e;
+            color: white;
+        }
+
+        .win-message {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4d7a3a;
+            text-align: center;
+            padding: 10px 0 4px;
+            background: #e8f5e0;
+            border-radius: 14px;
+            margin-top: 4px;
+            width: 100%;
+            animation: celebrate 0.6s ease;
+        }
+        @keyframes celebrate {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ================================================================
+           游戏1: 连线匹配
+           ================================================================ */
+        .match-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 0;
+            flex-wrap: wrap;
+        }
+        .match-column {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .match-column-title {
+            font-weight: 700;
+            color: #4d2e1e;
+            font-size: 0.8rem;
+            text-align: center;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e2d7c4;
+            margin-bottom: 2px;
+        }
+        .match-item {
+            padding: 6px 10px;
+            background: #f5ede4;
+            border-radius: 10px;
+            border: 2px solid #d9b382;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #2d1c0e;
+            transition: all 0.15s;
+            user-select: none;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .match-item:hover:not(.matched):not(.disabled) {
+            background: #e7dfd1;
+            transform: scale(1.02);
+        }
+        .match-item.selected {
+            background: #d9b382;
+            border-color: #8b5e3c;
+            color: white;
+            transform: scale(1.04);
+            box-shadow: 0 4px 12px rgba(139, 94, 60, 0.25);
+        }
+        .match-item.matched {
+            background: #b5d6a8;
+            border-color: #6f8f5e;
+            cursor: default;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        .match-item.wrong {
+            background: #d48b7a;
+            border-color: #a85a4a;
+            color: white;
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .match-score {
+            font-weight: 600;
+            color: #4f321e;
+            background: #efe3d6;
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+
+        /* ================================================================
+           游戏2: 红薯丰收
+           ================================================================ */
+        .potato-field {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0;
+            min-height: 60px;
+        }
+        .potato {
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.15s, filter 0.2s;
+            line-height: 1;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+        .potato:hover {
+            transform: scale(1.15);
+        }
+        .potato.collected {
+            opacity: 0.2;
+            transform: scale(0.8);
+            pointer-events: none;
+            filter: grayscale(0.8);
+        }
+        .score-area {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: 600;
+            color: #4f321e;
+            background: #efe3d6;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-top: 3px;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        /* ================================================================
+           游戏3: 记忆匹配
+           ================================================================ */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            width: 100%;
+            max-width: 220px;
+            margin: 3px auto;
+        }
+        .memory-card {
+            aspect-ratio: 1/1;
+            background: #d9b382;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #946f4a;
+            transition: 0.12s;
+            border: 2px solid #b08863;
+            color: #4f321e;
+            font-weight: bold;
+        }
+        .memory-card.flipped {
+            background: #f9efdd;
+            box-shadow: 0 1px 0 #946f4a;
+            transform: scale(0.97);
+        }
+        .memory-card.matched {
+            background: #b5d6a8;
+            border-color: #6f8f5e;
+            box-shadow: 0 1px 0 #4f6a3d;
+            cursor: default;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .memory-card:active:not(.flipped):not(.matched) {
+            transform: scale(0.93);
+        }
+        .memory-card.distractor {
+            background: #e8d5c0;
+            border-color: #b3957a;
+        }
+        .memory-card.distractor.flipped {
+            background: #f0e0d0;
+        }
+
+        /* ================================================================
+           游戏4: 知识问答
+           ================================================================ */
+        .quiz-area {
+            width: 100%;
+            padding: 0 2px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #3d2819;
+            background: #efe3d6;
+            padding: 8px 14px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            text-align: center;
+            min-height: 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin: 4px 0 8px;
+        }
+        .option-btn {
+            background: #f5ede4;
+            border: 2px solid #d9b382;
+            border-radius: 30px;
+            padding: 6px 4px;
+            font-weight: 600;
+            color: #3d2819;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+        .option-btn:hover:not(.disabled) {
+            background: #d9b382;
+            color: white;
+        }
+        .option-btn.correct {
+            background: #8db87a;
+            border-color: #4f7a3a;
+            color: white;
+            pointer-events: none;
+        }
+        .option-btn.wrong {
+            background: #d48b7a;
+            border-color: #a85a4a;
+            color: white;
+            pointer-events: none;
+        }
+        .option-btn.disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .quiz-score {
+            font-weight: 600;
+            color: #4f321e;
+            background: #efe3d6;
+            padding: 3px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+        .next-btn {
+            background: #8b5e3c;
+            border: none;
+            color: white;
+            padding: 4px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 3px;
+            border: 1px solid #a77a54;
+            transition: 0.15s;
+            font-size: 0.82rem;
+        }
+        .next-btn:hover {
+            background: #7a4f2b;
+        }
+        .quiz-finish {
+            font-size: 1.0rem;
+            font-weight: 700;
+            color: #4f321e;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* ================================================================
+           游戏5: 红薯分类 (双语分类标签)
+           ================================================================ */
+        .sort-container {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .sort-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            padding: 6px;
+            background: #f5ede4;
+            border-radius: 12px;
+            min-height: 50px;
+            width: 100%;
+        }
+        .sort-item {
+            padding: 4px 12px;
+            background: #d9b382;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2d1c0e;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 2px solid #b08863;
+            user-select: none;
+        }
+        .sort-item:hover:not(.sorted) {
+            transform: scale(1.05);
+            background: #c9a070;
+        }
+        .sort-item.sorted {
+            background: #b5d6a8;
+            border-color: #6f8f5e;
+            cursor: default;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .sort-bins {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .sort-bin {
+            flex: 1;
+            min-width: 80px;
+            padding: 8px 6px;
+            background: #fcf6ef;
+            border: 2px dashed #dbbd9f;
+            border-radius: 12px;
+            text-align: center;
+            min-height: 60px;
+            transition: 0.2s;
+        }
+        .sort-bin.dragover {
+            border-color: #8b5e3c;
+            background: #f0e6d8;
+        }
+        .sort-bin .bin-label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #4d2e1e;
+            margin-bottom: 4px;
+        }
+        .sort-bin .bin-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            min-height: 30px;
+        }
+        .sort-bin .bin-items .sort-item {
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            pointer-events: none;
+        }
+
+        /* ================================================================
+           游戏6: 红薯数独 (简化版)
+           ================================================================ */
+        .sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            width: 100%;
+            max-width: 180px;
+            margin: 3px auto;
+        }
+        .sudoku-cell {
+            aspect-ratio: 1/1;
+            background: #f5ede4;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 2px solid #d9b382;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 700;
+            color: #4d2e1e;
+        }
+        .sudoku-cell.filled {
+            background: #d9b382;
+            border-color: #b08863;
+            cursor: default;
+            color: #2d1c0e;
+        }
+        .sudoku-cell:hover:not(.filled) {
+            background: #e7dfd1;
+        }
+        .sudoku-cell.success {
+            background: #b5d6a8;
+            border-color: #6f8f5e;
+            cursor: default;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer-note {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+            text-align: center;
+            color: #8b6b4f;
+            font-size: 15px;
+            letter-spacing: 1px;
+            border-top: 1px solid #e6dccc;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .game-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-container {
+                flex-direction: column;
+            }
+            .memory-grid {
+                max-width: 180px;
+            }
+            .sort-bins {
+                flex-direction: column;
+            }
+            .sudoku-grid {
+                max-width: 150px;
+            }
+            .game-header {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .game-body {
+                padding: 12px 14px 14px;
+            }
+            .potato {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 头部导航 (完全复刻 index.html) ========== -->
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="./index.html">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾Home</a></li>
+                    <li><a href="./company.html" data-i18n="nav_company">🏠Company</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟Youth</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍Origin</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧Process</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐Reviews</a></li>
+                    <li><a href="./game.html" class="active" data-i18n="nav_game">🎮Games</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻AI</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞Contact</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 游戏主区域 ===== -->
+    <div class="game-page-wrapper">
+        <div class="page-title">
+            <h2 data-i18n="game_title">🎮 Sweet Potato Fun · 6 Games</h2>
+            <p data-i18n="game_sub">Learn about Yingde sweet potato through games!</p>
+        </div>
+
+        <div class="game-grid">
+
+            <!-- ============================================================ -->
+            <!-- 游戏1：连线匹配 -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game1_title">🔗 Product Match</span>
+                    <span class="icon">🍠</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game1_rules">
+                        <strong>📋 Rules:</strong> Match the "Product" on the left with the corresponding "Feature" on the right.<br>
+                        Click one on the left, then one on the right.
+                    </div>
+                    <div class="play-area" id="game1Area">
+                        <button class="btn-start-game" id="startGame1" data-i18n="game1_start">Start</button>
+                        <div class="game-content" id="game1Content">
+                            <div class="match-container" id="matchContainer">
+                                <div class="match-column" id="leftColumn">
+                                    <div class="match-column-title" data-i18n="game1_product">🍠 Product</div>
+                                </div>
+                                <div class="match-column" id="rightColumn">
+                                    <div class="match-column-title" data-i18n="game1_feature">✨ Feature</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:4px; align-items:center; margin-top:3px;">
+                                <span class="match-score"><span data-i18n="game1_score">✅ Matched</span>: <span id="matchCount">0</span> / <span id="totalPairs">4</span></span>
+                                <button class="reset-btn" id="resetGame1" data-i18n="game1_reset">🔄 Reset</button>
+                            </div>
+                            <div class="feedback-msg" id="feedback1"></div>
+                            <div class="win-message hidden" id="winMessage1">🎉 All matched!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 游戏2：红薯丰收 -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game2_title">🧺 Sweet Potato Harvest</span>
+                    <span class="icon">🍠</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game2_rules">
+                        <strong>📋 Rules:</strong> Total <strong>12</strong> potatoes, target <strong>random (5~10)</strong>, collect enough to win!
+                    </div>
+                    <div class="play-area" id="game2Area">
+                        <button class="btn-start-game" id="startGame2" data-i18n="game2_start">Start</button>
+                        <div class="game-content" id="game2Content">
+                            <div class="potato-field" id="potatoField"></div>
+                            <div class="score-area">
+                                <span><span data-i18n="game2_score">🍠 Collected</span>: <span id="scoreDisplay">0</span> / <span id="targetDisplay">0</span></span>
+                                <button class="reset-btn" id="resetGame2" data-i18n="game2_reset">🔄 Reset</button>
+                            </div>
+                            <div class="feedback-msg" id="feedback2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 游戏3：记忆匹配 -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game3_title">🧩 Sweet Potato Match</span>
+                    <span class="icon">🧠</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game3_rules">
+                        <strong>📋 Rules:</strong> Pair identical sweet potato emojis, with <strong>❌ distractors</strong> mixed in!
+                    </div>
+                    <div class="play-area" id="game3Area">
+                        <button class="btn-start-game" id="startGame3" data-i18n="game3_start">Start</button>
+                        <div class="game-content" id="game3Content">
+                            <div class="memory-grid" id="memoryGrid"></div>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:3px;">
+                                <span style="font-size:0.85rem;"><span data-i18n="game3_pairs">Pairs</span>: <span id="pairCount">0</span> / 6</span>
+                                <button class="reset-btn" id="resetGame3" data-i18n="game3_reset">🔄 Reset</button>
+                            </div>
+                            <div class="feedback-msg" id="feedback3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 游戏4：知识问答 -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game4_title">📚 Sweet Potato Quiz</span>
+                    <span class="icon">🧑‍🌾</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game4_rules">
+                        <strong>📋 Rules:</strong> Answer fun questions, +10 points each, 5 questions!
+                    </div>
+                    <div class="play-area" id="game4Area">
+                        <button class="btn-start-game" id="startGame4" data-i18n="game4_start">Start</button>
+                        <div class="game-content" id="game4Content">
+                            <div class="quiz-area" id="quizArea">
+                                <div class="question-text" id="questionText">Loading...</div>
+                                <div class="options-grid" id="optionsContainer"></div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; width:100%; flex-wrap:wrap; gap:4px; margin-top:3px;">
+                                    <span class="quiz-score"><span data-i18n="game4_score">🏆 Score</span>: <span id="quizScore">0</span></span>
+                                    <span style="font-weight:500; font-size:0.85rem;" id="quizProgress">1 / 5</span>
+                                    <button class="next-btn" id="nextQuizBtn" data-i18n="game4_next">Next →</button>
+                                </div>
+                                <div class="feedback-msg" id="feedback4" style="margin-top:3px;"></div>
+                            </div>
+                            <div class="quiz-finish hidden" id="quizFinish"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 游戏5：红薯分类 (已实现双语分类标签) -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game5_title">📦 Sort Potatoes</span>
+                    <span class="icon">📦</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game5_rules">
+                        <strong>📋 Rules:</strong> Click a potato and put it into the correct category box.<br>
+                        Sort all correctly to win!
+                    </div>
+                    <div class="play-area" id="game5Area">
+                        <button class="btn-start-game" id="startGame5" data-i18n="game5_start">Start</button>
+                        <div class="game-content" id="game5Content">
+                            <div class="sort-container">
+                                <div class="sort-items" id="sortItems"></div>
+                                <div class="sort-bins" id="sortBins"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:4px; align-items:center; margin-top:3px;">
+                                <span class="match-score"><span data-i18n="game5_score">✅ Sorted</span>: <span id="sortCount">0</span> / <span id="sortTotal">6</span></span>
+                                <button class="reset-btn" id="resetGame5" data-i18n="game5_reset">🔄 Reset</button>
+                            </div>
+                            <div class="feedback-msg" id="feedback5"></div>
+                            <div class="win-message hidden" id="winMessage5">🎉 All sorted correctly!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 游戏6：红薯数独 (简化版：每行每列各3个🍠) -->
+            <!-- ============================================================ -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span data-i18n="game6_title">🧮 Sweet Potato Sudoku</span>
+                    <span class="icon">🧮</span>
+                </div>
+                <div class="game-body">
+                    <div class="rules-box" data-i18n="game6_rules">
+                        <strong>📋 Rules:</strong> Click empty cells to place 🍠 so that each row and column has <strong>3</strong> 🍠.<br>
+                        Fill all cells to win!
+                    </div>
+                    <div class="play-area" id="game6Area">
+                        <button class="btn-start-game" id="startGame6" data-i18n="game6_start">Start</button>
+                        <div class="game-content" id="game6Content">
+                            <div class="sudoku-grid" id="sudokuGrid"></div>
+                            <div style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:4px; align-items:center; margin-top:3px;">
+                                <span class="match-score"><span data-i18n="game6_score">✅ Filled</span>: <span id="sudokuCount">0</span> / <span id="sudokuTotal">9</span></span>
+                                <button class="reset-btn" id="resetGame6" data-i18n="game6_reset">🔄 Reset</button>
+                            </div>
+                            <div class="feedback-msg" id="feedback6"></div>
+                            <div class="win-message hidden" id="winMessage6">🎉 Sudoku complete! Awesome!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <div class="footer-note">
+        <span data-i18n="footer_place">Yingde · Banks of Beijiang</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan1">Good Land, Good Potato</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan2">Rural Revitalization</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // Full bilingual switch system – all prompts & labels are fully translated
+        // ============================================================
+
+        var currentLang = localStorage.getItem('siteLang') || 'zh';
+
+        var translations = {
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_company': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+
+            'game_title': { zh: '🎮 薯香乐园 · 六款游戏等你挑战', en: '🎮 Sweet Potato Fun · 6 Games' },
+            'game_sub': { zh: '用游戏认识英德红薯的明星产品！', en: 'Learn about Yingde sweet potato through games!' },
+
+            'game1_title': { zh: '🔗 产品连连看', en: '🔗 Product Match' },
+            'game1_rules': { zh: '📋 规则：将左侧的「产品」与右侧对应的「特点」配对。点击左边一项，再点击右边一项完成匹配。', en: '📋 Rules: Match "Product" on left with "Feature" on right.' },
+            'game1_start': { zh: '开始游戏', en: 'Start' },
+            'game1_reset': { zh: '🔄 重来', en: '🔄 Reset' },
+            'game1_product': { zh: '🍠 产品', en: '🍠 Product' },
+            'game1_feature': { zh: '✨ 特点', en: '✨ Feature' },
+            'game1_score': { zh: '✅ 已匹配', en: '✅ Matched' },
+
+            'product1': { zh: '核心爆品 · 红薯干', en: 'Core Hit · Dried Sweet Potato' },
+            'product2': { zh: '女士最爱 · 紫薯干', en: 'Ladies\' Choice · Dried Purple Potato' },
+            'product3': { zh: '热卖新品 · 带皮小香薯', en: 'Hot New · Skin-on Baby Sweet Potato' },
+            'product4': { zh: '商超热卖 · 儿童红薯干', en: 'Supermarket Hot · Kids\' Dried Sweet Potato' },
+
+            'feature1': { zh: '🍠 发货量最高 · 复购率最高 · 老少皆宜', en: '🍠 Highest sales & repurchase · All ages' },
+            'feature2': { zh: '💜 低糖食品 · 健康女性 · 花青素高', en: '💜 Low-sugar · Health-conscious · Anthocyanins' },
+            'feature3': { zh: '🌾 软糯香甜 · 老少皆宜 · 品质控首选', en: '🌾 Soft & sweet · All ages · Quality choice' },
+            'feature4': { zh: '🧒 零食连锁 · 商超热卖 · 保质期长', en: '🧒 Snack chains · Supermarket · Long shelf life' },
+
+            'game1_select_left': { zh: '👈 请先点击左侧的一个产品', en: '👈 Click a product on the left' },
+            'game1_select_right': { zh: '👉 请点击右侧对应的特点', en: '👉 Click the matching feature' },
+            'game1_wrong': { zh: '❌ 不匹配，再试试！', en: '❌ Not a match, try again!' },
+            'game1_correct': { zh: '✅ 匹配成功！继续～', en: '✅ Matched! Continue～' },
+
+            'game2_title': { zh: '🧺 红薯丰收', en: '🧺 Sweet Potato Harvest' },
+            'game2_rules': { zh: '📋 规则：红薯总数 12 个，目标随机 5~10 个，收够即胜利！', en: '📋 Rules: 12 potatoes, random target 5~10, collect to win!' },
+            'game2_start': { zh: '开始游戏', en: 'Start' },
+            'game2_reset': { zh: '🔄 重来', en: '🔄 Reset' },
+            'game2_score': { zh: '🍠 已收', en: '🍠 Collected' },
+
+            'game3_title': { zh: '🧩 红薯连连记', en: '🧩 Sweet Potato Match' },
+            'game3_rules': { zh: '📋 规则：配对相同的红薯表情，有 ❌ 干扰项混入！', en: '📋 Rules: Match identical emojis, ❌ distractors mixed in!' },
+            'game3_start': { zh: '开始游戏', en: 'Start' },
+            'game3_reset': { zh: '🔄 重来', en: '🔄 Reset' },
+            'game3_pairs': { zh: '配对', en: 'Pairs' },
+            'game3_feedback_start': { zh: '翻牌找出配对的红薯（❌ 是干扰项）', en: 'Flip cards to find matching sweet potatoes (❌ are distractors)' },
+            'game3_feedback_match': { zh: '✅ 配对成功！继续～', en: '✅ Matched! Continue～' },
+            'game3_feedback_wrong': { zh: '❌ 不匹配（干扰项或不同），再试试！', en: '❌ Not a match (distractor or different), try again!' },
+            'game3_feedback_keep': { zh: '继续翻牌～', en: 'Keep matching～' },
+            'game3_feedback_win': { zh: '🎉 恭喜！所有红薯表情配对成功！ 🎉', en: '🎉 Congratulations! All sweet potato emojis matched! 🎉' },
+
+            'game4_title': { zh: '📚 红薯小百科', en: '📚 Sweet Potato Quiz' },
+            'game4_rules': { zh: '📋 规则：回答趣味问题，每题 +10 分，共 5 题！', en: '📋 Rules: Answer questions, +10 each, 5 questions!' },
+            'game4_start': { zh: '开始游戏', en: 'Start' },
+            'game4_next': { zh: '下一题 →', en: 'Next →' },
+            'game4_score': { zh: '🏆 得分', en: '🏆 Score' },
+            'game4_feedback_choose': { zh: '选择一个选项～', en: 'Choose an option～' },
+            'game4_feedback_correct': { zh: '✅ 正确！+10 分', en: '✅ Correct! +10 points' },
+            'game4_feedback_wrong': { zh: '❌ 错误。正确答案是：', en: '❌ Wrong. The correct answer is: ' },
+            'game4_feedback_please': { zh: '请先回答当前题目！', en: 'Please answer the current question first!' },
+            'game4_finish': { zh: '🎉 问答完成！', en: '🎉 Quiz complete!' },
+
+            'game5_title': { zh: '📦 红薯分类', en: '📦 Sort Potatoes' },
+            'game5_rules': { zh: '📋 规则：点击红薯，放入对应的类别框中。全部放对即获胜！', en: '📋 Rules: Click potato, put into correct category. Sort all to win!' },
+            'game5_start': { zh: '开始游戏', en: 'Start' },
+            'game5_reset': { zh: '🔄 重来', en: '🔄 Reset' },
+            'game5_score': { zh: '✅ 已分类', en: '✅ Sorted' },
+            'game5_bin1': { zh: '🍠 红薯干', en: '🍠 Dried Sweet' },
+            'game5_bin2': { zh: '💜 紫薯干', en: '💜 Dried Purple' },
+            'game5_bin3': { zh: '🌾 小香薯', en: '🌾 Baby Sweet' },
+            'game5_item1': { zh: '🍠 红薯干', en: '🍠 Dried Sweet' },
+            'game5_item2': { zh: '💜 紫薯干', en: '💜 Dried Purple' },
+            'game5_item3': { zh: '🌾 小香薯', en: '🌾 Baby Sweet' },
+            'game5_feedback_click': { zh: '👆 点击红薯，放入正确的分类中', en: '👆 Click a potato and put it into the correct category' },
+            'game5_feedback_correct': { zh: '✅ 分类正确！继续～', en: '✅ Sorted correctly! Continue～' },
+            'game5_feedback_wrong': { zh: '❌ 再想想，这个应该放在哪里？', en: '❌ Think again, where should this go?' },
+
+            'game6_title': { zh: '🧮 红薯数独', en: '🧮 Sweet Potato Sudoku' },
+            'game6_rules': { zh: '📋 规则：点击空格填入 🍠，使每行每列都有 3 个 🍠。填满即获胜！', en: '📋 Rules: Click empty cell to place 🍠, each row/col has 3 🍠.' },
+            'game6_start': { zh: '开始游戏', en: 'Start' },
+            'game6_reset': { zh: '🔄 重来', en: '🔄 Reset' },
+            'game6_score': { zh: '✅ 已填', en: '✅ Filled' },
+            'game6_feedback_click': { zh: '🖱️ 点击空格填入 🍠', en: '🖱️ Click empty cells to place 🍠' },
+            'game6_feedback_row_full': { zh: '❌ 这一行已经有 3 个了！', en: '❌ This row already has 3!' },
+            'game6_feedback_col_full': { zh: '❌ 这一列已经有 3 个了！', en: '❌ This column already has 3!' },
+            'game6_feedback_keep': { zh: '✅ 继续填入剩余空格！', en: '✅ Keep filling the remaining cells!' },
+            'game6_feedback_win': { zh: '🎉 数独完成！太棒了！ 🎉', en: '🎉 Sudoku complete! Awesome!' },
+
+            'footer_place': { zh: '英德 · 北江之畔', en: 'Yingde · Banks of Beijiang' },
+            'footer_slogan1': { zh: '好山好水育好薯', en: 'Good Land, Good Potato' },
+            'footer_slogan2': { zh: '乡村振兴 · 薯香万家', en: 'Rural Revitalization' }
+        };
+
+        // ============================================================
+        // 辅助函数：获取翻译
+        // ============================================================
+        function getLabel(key) {
+            var lang = currentLang;
+            if (translations[key] && translations[key][lang] !== undefined) return translations[key][lang];
+            return key;
+        }
+
+        // ============================================================
+        // Game 1: Match
+        // ============================================================
+        (function() {
+            var startBtn = document.getElementById('startGame1');
+            var gameContent = document.getElementById('game1Content');
+            var leftColumn = document.getElementById('leftColumn');
+            var rightColumn = document.getElementById('rightColumn');
+            var matchCountSpan = document.getElementById('matchCount');
+            var totalPairsSpan = document.getElementById('totalPairs');
+            var feedback = document.getElementById('feedback1');
+            var resetBtn = document.getElementById('resetGame1');
+            var winMessage = document.getElementById('winMessage1');
+
+            var products = [
+                { id: 0, key: 'product1' },
+                { id: 1, key: 'product2' },
+                { id: 2, key: 'product3' },
+                { id: 3, key: 'product4' }
+            ];
+
+            var features = [
+                { id: 0, key: 'feature1' },
+                { id: 1, key: 'feature2' },
+                { id: 2, key: 'feature3' },
+                { id: 3, key: 'feature4' }
+            ];
+
+            var correctPairs = { 0: 0, 1: 1, 2: 2, 3: 3 };
+            var matched = {};
+            var selectedLeft = null;
+            var gameStarted = false;
+            var isWin = false;
+
+            function shuffle(arr) {
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+                return arr;
+            }
+
+            function renderMatchGame() {
+                leftColumn.innerHTML = '<div class="match-column-title" data-i18n="game1_product">🍠 Product</div>';
+                rightColumn.innerHTML = '<div class="match-column-title" data-i18n="game1_feature">✨ Feature</div>';
+
+                matched = {};
+                selectedLeft = null;
+                isWin = false;
+                totalPairsSpan.textContent = products.length;
+                matchCountSpan.textContent = '0';
+                winMessage.classList.add('hidden');
+                feedback.textContent = '';
+
+                var shuffledProducts = shuffle(products.slice());
+                var shuffledFeatures = shuffle(features.slice());
+
+                shuffledProducts.forEach(function(p) {
+                    var div = document.createElement('div');
+                    div.className = 'match-item';
+                    div.dataset.id = p.id;
+                    div.dataset.type = 'product';
+                    div.textContent = getLabel(p.key);
+                    div.addEventListener('click', onLeftClick);
+                    leftColumn.appendChild(div);
+                });
+
+                shuffledFeatures.forEach(function(f) {
+                    var div = document.createElement('div');
+                    div.className = 'match-item';
+                    div.dataset.id = f.id;
+                    div.dataset.type = 'feature';
+                    div.textContent = getLabel(f.key);
+                    div.addEventListener('click', onRightClick);
+                    rightColumn.appendChild(div);
+                });
+            }
+
+            function updateItemLabels() {
+                var productItems = leftColumn.querySelectorAll('.match-item');
+                productItems.forEach(function(el) {
+                    var id = parseInt(el.dataset.id);
+                    var p = products.find(function(x) { return x.id === id; });
+                    if (p) el.textContent = getLabel(p.key);
+                });
+                var featureItems = rightColumn.querySelectorAll('.match-item');
+                featureItems.forEach(function(el) {
+                    var id = parseInt(el.dataset.id);
+                    var f = features.find(function(x) { return x.id === id; });
+                    if (f) el.textContent = getLabel(f.key);
+                });
+            }
+
+            function onLeftClick(e) {
+                if (!gameStarted || isWin) return;
+                var el = e.currentTarget;
+                if (el.classList.contains('matched')) return;
+                leftColumn.querySelectorAll('.match-item.selected').forEach(function(item) { item.classList.remove('selected'); });
+                rightColumn.querySelectorAll('.match-item.selected').forEach(function(item) { item.classList.remove('selected'); });
+                el.classList.add('selected');
+                selectedLeft = parseInt(el.dataset.id);
+                feedback.textContent = getLabel('game1_select_right');
+            }
+
+            function onRightClick(e) {
+                if (!gameStarted || isWin) return;
+                var el = e.currentTarget;
+                if (el.classList.contains('matched')) return;
+                var rightId = parseInt(el.dataset.id);
+                if (selectedLeft === null) {
+                    feedback.textContent = getLabel('game1_select_left');
+                    return;
+                }
+                if (matched[selectedLeft] !== undefined) {
+                    feedback.textContent = '⏳ This product is already matched!';
+                    return;
+                }
+                var isCorrect = (correctPairs[selectedLeft] === rightId);
+                var leftEl = leftColumn.querySelector('.match-item.selected');
+
+                if (isCorrect) {
+                    matched[selectedLeft] = rightId;
+                    leftEl.classList.remove('selected');
+                    leftEl.classList.add('matched');
+                    el.classList.add('matched');
+                    var count = Object.keys(matched).length;
+                    matchCountSpan.textContent = count;
+                    feedback.textContent = getLabel('game1_correct');
+                    selectedLeft = null;
+                    leftColumn.querySelectorAll('.match-item.selected').forEach(function(item) { item.classList.remove('selected'); });
+                    if (count === products.length) {
+                        isWin = true;
+                        winMessage.classList.remove('hidden');
+                        feedback.textContent = '';
+                    }
+                } else {
+                    leftEl.classList.remove('selected');
+                    leftEl.classList.add('wrong');
+                    el.classList.add('wrong');
+                    feedback.textContent = getLabel('game1_wrong');
+                    setTimeout(function() {
+                        leftEl.classList.remove('wrong');
+                        el.classList.remove('wrong');
+                    }, 400);
+                    selectedLeft = null;
+                }
+            }
+
+            function resetGame() {
+                gameStarted = true;
+                isWin = false;
+                renderMatchGame();
+                leftColumn.querySelectorAll('.match-item').forEach(function(el) {
+                    el.removeEventListener('click', onLeftClick);
+                    el.addEventListener('click', onLeftClick);
+                });
+                rightColumn.querySelectorAll('.match-item').forEach(function(el) {
+                    el.removeEventListener('click', onRightClick);
+                    el.addEventListener('click', onRightClick);
+                });
+                feedback.textContent = getLabel('game1_select_left');
+                winMessage.classList.add('hidden');
+            }
+
+            function initGame() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                gameStarted = true;
+                isWin = false;
+                renderMatchGame();
+                leftColumn.querySelectorAll('.match-item').forEach(function(el) {
+                    el.removeEventListener('click', onLeftClick);
+                    el.addEventListener('click', onLeftClick);
+                });
+                rightColumn.querySelectorAll('.match-item').forEach(function(el) {
+                    el.removeEventListener('click', onRightClick);
+                    el.addEventListener('click', onRightClick);
+                });
+                feedback.textContent = getLabel('game1_select_left');
+            }
+
+            startBtn.addEventListener('click', initGame);
+            resetBtn.addEventListener('click', resetGame);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    updateItemLabels();
+                    // 更新反馈信息
+                    if (feedback.textContent) {
+                        // 保留已有反馈，但如果是固定的提示则更新
+                        var current = feedback.textContent;
+                        if (current === '👈 Click a product on the left first' || current === '👈 请先点击左侧的一个产品') {
+                            feedback.textContent = getLabel('game1_select_left');
+                        } else if (current === '👉 Click the matching feature on the right' || current === '👉 请点击右侧对应的特点') {
+                            feedback.textContent = getLabel('game1_select_right');
+                        }
+                    }
+                }
+            });
+        })();
+
+        // ============================================================
+        // Game 2: Harvest
+        // ============================================================
+        (function() {
+            var TOTAL_POTATO = 12;
+            var targetCount = 0;
+            var collected = 0;
+            var potatoState = [];
+            var game2Finished = false;
+
+            var startBtn = document.getElementById('startGame2');
+            var gameContent = document.getElementById('game2Content');
+            var potatoField = document.getElementById('potatoField');
+            var scoreDisplay = document.getElementById('scoreDisplay');
+            var targetDisplay = document.getElementById('targetDisplay');
+            var feedback = document.getElementById('feedback2');
+            var resetBtn = document.getElementById('resetGame2');
+
+            function getRandomTarget() { return Math.floor(Math.random() * 6) + 5; }
+            function getRandomHarvest() { return Math.floor(Math.random() * 3) + 1; }
+
+            function renderPotatoes() {
+                potatoField.innerHTML = '';
+                potatoState.forEach(function(collectedFlag, index) {
+                    var span = document.createElement('span');
+                    span.className = 'potato' + (collectedFlag ? ' collected' : '');
+                    span.textContent = '🍠';
+                    span.dataset.index = index;
+                    if (!collectedFlag && !game2Finished) {
+                        span.addEventListener('click', potatoClickHandler);
+                    }
+                    potatoField.appendChild(span);
+                });
+            }
+
+            function potatoClickHandler(e) {
+                if (game2Finished) return;
+                var index = parseInt(e.currentTarget.dataset.index);
+                if (potatoState[index]) return;
+
+                var harvestCount = getRandomHarvest();
+                var remaining = potatoState.filter(function(v) { return !v; }).length;
+                if (harvestCount > remaining) harvestCount = remaining;
+
+                var collectedThisRound = 0;
+                for (var i = index; i < potatoState.length && collectedThisRound < harvestCount; i++) {
+                    if (!potatoState[i]) {
+                        potatoState[i] = true;
+                        collected++;
+                        collectedThisRound++;
+                        var child = potatoField.children[i];
+                        if (child) {
+                            child.classList.add('collected');
+                            child.style.pointerEvents = 'none';
+                            child.removeEventListener('click', potatoClickHandler);
+                        }
+                    }
+                }
+                for (var j = 0; j < index && collectedThisRound < harvestCount; j++) {
+                    if (!potatoState[j]) {
+                        potatoState[j] = true;
+                        collected++;
+                        collectedThisRound++;
+                        var child2 = potatoField.children[j];
+                        if (child2) {
+                            child2.classList.add('collected');
+                            child2.style.pointerEvents = 'none';
+                            child2.removeEventListener('click', potatoClickHandler);
+                        }
+                    }
+                }
+
+                scoreDisplay.textContent = collected;
+                var lang = currentLang;
+                var msg = lang === 'zh' ? '🍠 收获了 ' + collectedThisRound + ' 个！(目标 ' + targetCount + ')' :
+                    '🍠 Harvested ' + collectedThisRound + '! (Target ' + targetCount + ')';
+                feedback.textContent = msg;
+
+                if (collected >= targetCount) {
+                    game2Finished = true;
+                    var winMsg = lang === 'zh' ? '🎉 达到目标！你收获了 ' + collected + ' 个红薯 (目标 ' + targetCount + ')! 🎉' :
+                        '🎉 Target reached! You collected ' + collected + ' potatoes (target ' + targetCount + ')! 🎉';
+                    feedback.textContent = winMsg;
+                    document.querySelectorAll('.potato:not(.collected)').forEach(function(el) {
+                        el.style.pointerEvents = 'none';
+                        el.removeEventListener('click', potatoClickHandler);
+                    });
+                }
+            }
+
+            function resetGame2() {
+                targetCount = getRandomTarget();
+                collected = 0;
+                game2Finished = false;
+                potatoState = new Array(TOTAL_POTATO).fill(false);
+                scoreDisplay.textContent = '0';
+                targetDisplay.textContent = targetCount;
+                var lang = currentLang;
+                feedback.textContent = lang === 'zh' ? '总共 ' + TOTAL_POTATO + ' 个红薯，目标 ' + targetCount :
+                    'Total ' + TOTAL_POTATO + ' potatoes, target ' + targetCount;
+                renderPotatoes();
+            }
+
+            function initGame2() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                resetGame2();
+            }
+
+            startBtn.addEventListener('click', initGame2);
+            resetBtn.addEventListener('click', resetGame2);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    var lang = currentLang;
+                    feedback.textContent = lang === 'zh' ? '总共 ' + TOTAL_POTATO + ' 个红薯，目标 ' + targetCount :
+                        'Total ' + TOTAL_POTATO + ' potatoes, target ' + targetCount;
+                }
+            });
+        })();
+
+        // ============================================================
+        // Game 3: Memory
+        // ============================================================
+        (function() {
+            var baseEmojis = ['🍠', '🍠', '🍠', '🍠', '🍠', '🍠'];
+            var distractor = '❌';
+            var memoryCards = [];
+            var flippedIndices = [];
+            var matchedPairs = 0;
+            var lockBoard = false;
+            var game3Started = false;
+
+            var startBtn = document.getElementById('startGame3');
+            var gameContent = document.getElementById('game3Content');
+            var memoryGrid = document.getElementById('memoryGrid');
+            var pairCountSpan = document.getElementById('pairCount');
+            var feedback = document.getElementById('feedback3');
+            var resetBtn = document.getElementById('resetGame3');
+
+            function shuffleArray(arr) {
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+                return arr;
+            }
+
+            function buildMemoryDeck() {
+                var deck = baseEmojis.slice().concat(baseEmojis.slice(), [distractor, distractor]);
+                return shuffleArray(deck);
+            }
+
+            function renderMemoryCards() {
+                memoryGrid.innerHTML = '';
+                var cardValues = buildMemoryDeck();
+                memoryCards = cardValues.map(function(val, idx) {
+                    return { id: idx, value: val, flipped: false, matched: false, isDistractor: (val === distractor) };
+                });
+                matchedPairs = 0;
+                pairCountSpan.textContent = '0';
+                flippedIndices = [];
+                lockBoard = false;
+                feedback.textContent = getLabel('game3_feedback_start');
+
+                memoryCards.forEach(function(card, index) {
+                    var div = document.createElement('div');
+                    div.className = 'memory-card';
+                    if (card.isDistractor) div.classList.add('distractor');
+                    div.dataset.index = index;
+                    div.textContent = '❓';
+                    div.addEventListener('click', memoryCardClick);
+                    memoryGrid.appendChild(div);
+                });
+            }
+
+            function memoryCardClick(e) {
+                if (lockBoard) return;
+                var index = parseInt(e.currentTarget.dataset.index);
+                var card = memoryCards[index];
+                if (card.flipped || card.matched) return;
+
+                flipCard(index, true);
+                flippedIndices.push(index);
+
+                if (flippedIndices.length === 2) {
+                    lockBoard = true;
+                    var idx1 = flippedIndices[0];
+                    var idx2 = flippedIndices[1];
+                    var card1 = memoryCards[idx1];
+                    var card2 = memoryCards[idx2];
+
+                    if (card1.isDistractor || card2.isDistractor || card1.value !== card2.value) {
+                        feedback.textContent = getLabel('game3_feedback_wrong');
+                        setTimeout(function() {
+                            flipCard(idx1, false);
+                            flipCard(idx2, false);
+                            flippedIndices = [];
+                            lockBoard = false;
+                            feedback.textContent = getLabel('game3_feedback_keep');
+                        }, 600);
+                    } else {
+                        card1.matched = true;
+                        card2.matched = true;
+                        matchedPairs++;
+                        pairCountSpan.textContent = matchedPairs;
+                        feedback.textContent = getLabel('game3_feedback_match');
+                        var children = memoryGrid.children;
+                        children[idx1].classList.add('matched');
+                        children[idx2].classList.add('matched');
+                        flippedIndices = [];
+                        lockBoard = false;
+
+                        if (matchedPairs === 6) {
+                            feedback.textContent = getLabel('game3_feedback_win');
+                        }
+                    }
+                } else {
+                    feedback.textContent = getLabel('game3_feedback_keep');
+                }
+            }
+
+            function flipCard(index, toFlipped) {
+                var card = memoryCards[index];
+                if (card.matched) return;
+                card.flipped = toFlipped;
+                var children = memoryGrid.children;
+                if (children[index]) {
+                    if (toFlipped) {
+                        children[index].textContent = card.value;
+                        children[index].classList.add('flipped');
+                    } else {
+                        children[index].textContent = '❓';
+                        children[index].classList.remove('flipped');
+                    }
+                }
+            }
+
+            function resetGame3() {
+                if (game3Started) renderMemoryCards();
+            }
+
+            function initGame3() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                game3Started = true;
+                renderMemoryCards();
+            }
+
+            startBtn.addEventListener('click', initGame3);
+            resetBtn.addEventListener('click', resetGame3);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    // 更新反馈信息
+                    var current = feedback.textContent;
+                    // 如果当前是固定的提示，则刷新
+                    if (current === 'Flip cards to find matching sweet potatoes (❌ are distractors)' ||
+                        current === '翻牌找出配对的红薯（❌ 是干扰项）') {
+                        feedback.textContent = getLabel('game3_feedback_start');
+                    } else if (current === 'Keep matching～' || current === '继续翻牌～') {
+                        feedback.textContent = getLabel('game3_feedback_keep');
+                    } else if (current === '✅ Matched! Continue～' || current === '✅ 配对成功！继续～') {
+                        feedback.textContent = getLabel('game3_feedback_match');
+                    } else if (current === '🎉 Congratulations! All sweet potato emojis matched! 🎉' ||
+                        current === '🎉 恭喜！所有红薯表情配对成功！ 🎉') {
+                        feedback.textContent = getLabel('game3_feedback_win');
+                    }
+                }
+            });
+        })();
+
+        // ============================================================
+        // Game 4: Quiz
+        // ============================================================
+        (function() {
+            var startBtn = document.getElementById('startGame4');
+            var gameContent = document.getElementById('game4Content');
+            var questionText = document.getElementById('questionText');
+            var optionsContainer = document.getElementById('optionsContainer');
+            var quizScoreSpan = document.getElementById('quizScore');
+            var quizProgress = document.getElementById('quizProgress');
+            var feedback = document.getElementById('feedback4');
+            var nextBtn = document.getElementById('nextQuizBtn');
+            var quizFinishDiv = document.getElementById('quizFinish');
+            var quizArea = document.getElementById('quizArea');
+
+            var quizData = [
+                { question: 'Which province is the main production area of Yingde sweet potato?', options: ['Guangdong', 'Fujian', 'Hunan', 'Jiangxi'], correct: 0 },
+                { question: 'What is the most famous variety of Yingde sweet potato?', options: ['Watermelon Red', 'Honey Potato', 'Chestnut Potato', 'Purple Potato'], correct: 1 },
+                { question: 'When is the main harvest season for Yingde sweet potato?', options: ['Spring', 'Summer', 'Autumn', 'Winter'], correct: 2 },
+                { question: 'Which nutrient is Yingde sweet potato rich in?', options: ['Vitamin C', 'Dietary Fiber', 'Protein', 'Fat'], correct: 1 },
+                { question: 'How many years of planting history does Yingde sweet potato have?', options: ['100 years', '300 years', '500 years', '700 years'], correct: 2 }
+            ];
+
+            var currentQ = 0;
+            var quizScore = 0;
+            var answered = false;
+
+            function getQuizData() {
+                var lang = currentLang;
+                if (lang === 'zh') {
+                    return [
+                        { question: '英德红薯的主产区位于哪个省？', options: ['广东省', '福建省', '湖南省', '江西省'], correct: 0 },
+                        { question: '英德红薯最著名的品种是什么？', options: ['西瓜红', '蜜薯', '板栗薯', '紫薯'], correct: 1 },
+                        { question: '英德红薯的收获季节主要集中在？', options: ['春季', '夏季', '秋季', '冬季'], correct: 2 },
+                        { question: '英德红薯富含哪种对人体有益的营养素？', options: ['维生素C', '膳食纤维', '蛋白质', '脂肪'], correct: 1 },
+                        { question: '英德红薯的种植历史大约有多少年？', options: ['100年', '300年', '500年', '700年'], correct: 2 }
+                    ];
+                }
+                return quizData;
+            }
+
+            function loadQuestion(index) {
+                var qs = getQuizData();
+                if (index >= qs.length) {
+                    quizArea.style.display = 'none';
+                    quizFinishDiv.classList.remove('hidden');
+                    var lang = currentLang;
+                    var finishText = lang === 'zh' ? '🎉 问答完成！' : '🎉 Quiz complete!';
+                    quizFinishDiv.innerHTML = finishText + '<br><span style="font-size:2rem;">' + quizScore + '</span> ' +
+                        (lang === 'zh' ? '分' : 'points') +
+                        '<br><button class="reset-btn" id="resetQuiz4" style="margin-top:12px; font-size:1rem;">🔄 ' +
+                        (lang === 'zh' ? '重试' : 'Retry') + '</button>';
+                    document.getElementById('resetQuiz4').addEventListener('click', function() { resetQuiz(); });
+                    return;
+                }
+                var q = qs[index];
+                questionText.textContent = q.question;
+                optionsContainer.innerHTML = '';
+                q.options.forEach(function(opt, i) {
+                    var btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.dataset.optIndex = i;
+                    btn.addEventListener('click', optionClickHandler);
+                    optionsContainer.appendChild(btn);
+                });
+                quizProgress.textContent = (index + 1) + ' / ' + qs.length;
+                feedback.textContent = getLabel('game4_feedback_choose');
+                answered = false;
+                document.querySelectorAll('.option-btn').forEach(function(b) {
+                    b.classList.remove('disabled', 'correct', 'wrong');
+                });
+                nextBtn.disabled = false;
+            }
+
+            function optionClickHandler(e) {
+                if (answered) return;
+                var btn = e.currentTarget;
+                var selected = parseInt(btn.dataset.optIndex);
+                var qs = getQuizData();
+                var q = qs[currentQ];
+                var isCorrect = (selected === q.correct);
+                document.querySelectorAll('.option-btn').forEach(function(b) { b.classList.add('disabled'); });
+                var allBtns = document.querySelectorAll('.option-btn');
+                allBtns.forEach(function(b, idx) {
+                    if (idx === q.correct) b.classList.add('correct');
+                    else if (idx === selected && !isCorrect) b.classList.add('wrong');
+                });
+                if (isCorrect) {
+                    quizScore += 10;
+                    quizScoreSpan.textContent = quizScore;
+                    feedback.textContent = getLabel('game4_feedback_correct');
+                } else {
+                    feedback.textContent = getLabel('game4_feedback_wrong') + q.options[q.correct];
+                }
+                answered = true;
+            }
+
+            function nextQuestion() {
+                if (!answered && currentQ < getQuizData().length) {
+                    feedback.textContent = getLabel('game4_feedback_please');
+                    return;
+                }
+                currentQ++;
+                loadQuestion(currentQ);
+            }
+
+            function resetQuiz() {
+                currentQ = 0;
+                quizScore = 0;
+                quizScoreSpan.textContent = '0';
+                quizFinishDiv.classList.add('hidden');
+                quizArea.style.display = 'block';
+                answered = false;
+                loadQuestion(0);
+            }
+
+            function initGame4() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                resetQuiz();
+            }
+
+            startBtn.addEventListener('click', initGame4);
+            nextBtn.addEventListener('click', nextQuestion);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    // 如果已完成，更新完成界面
+                    if (!quizFinishDiv.classList.contains('hidden')) {
+                        var lang = currentLang;
+                        var finishText = lang === 'zh' ? '🎉 问答完成！' : '🎉 Quiz complete!';
+                        quizFinishDiv.innerHTML = finishText + '<br><span style="font-size:2rem;">' + quizScore + '</span> ' +
+                            (lang === 'zh' ? '分' : 'points') +
+                            '<br><button class="reset-btn" id="resetQuiz4" style="margin-top:12px; font-size:1rem;">🔄 ' +
+                            (lang === 'zh' ? '重试' : 'Retry') + '</button>';
+                        document.getElementById('resetQuiz4').addEventListener('click', function() { resetQuiz(); });
+                    } else {
+                        // 刷新当前题目
+                        var qs = getQuizData();
+                        if (currentQ < qs.length) {
+                            var q = qs[currentQ];
+                            questionText.textContent = q.question;
+                            var optBtns = optionsContainer.querySelectorAll('.option-btn');
+                            q.options.forEach(function(opt, i) {
+                                if (optBtns[i]) optBtns[i].textContent = opt;
+                            });
+                            feedback.textContent = getLabel('game4_feedback_choose');
+                        }
+                    }
+                }
+            });
+        })();
+
+        // ============================================================
+        // Game 5: Sort – 完全支持双语分类标签
+        // ============================================================
+        (function() {
+            var startBtn = document.getElementById('startGame5');
+            var gameContent = document.getElementById('game5Content');
+            var sortItems = document.getElementById('sortItems');
+            var sortBins = document.getElementById('sortBins');
+            var sortCount = document.getElementById('sortCount');
+            var sortTotal = document.getElementById('sortTotal');
+            var feedback = document.getElementById('feedback5');
+            var resetBtn = document.getElementById('resetGame5');
+            var winMessage = document.getElementById('winMessage5');
+
+            var items = [
+                { id: 0, labelKey: 'game5_item1', bin: 0 },
+                { id: 1, labelKey: 'game5_item1', bin: 0 },
+                { id: 2, labelKey: 'game5_item2', bin: 1 },
+                { id: 3, labelKey: 'game5_item2', bin: 1 },
+                { id: 4, labelKey: 'game5_item3', bin: 2 },
+                { id: 5, labelKey: 'game5_item3', bin: 2 }
+            ];
+
+            var bins = [
+                { id: 0, labelKey: 'game5_bin1' },
+                { id: 1, labelKey: 'game5_bin2' },
+                { id: 2, labelKey: 'game5_bin3' }
+            ];
+
+            var itemState = [];
+            var gameStarted = false;
+            var sortedCount = 0;
+
+            function getItemLabel(item) {
+                return getLabel(item.labelKey);
+            }
+
+            function renderSortGame() {
+                sortItems.innerHTML = '';
+                sortBins.innerHTML = '';
+                sortedCount = 0;
+                sortCount.textContent = '0';
+                sortTotal.textContent = items.length;
+                winMessage.classList.add('hidden');
+                feedback.textContent = '';
+
+                var shuffled = items.slice().sort(function() { return Math.random() - 0.5; });
+                itemState = shuffled.map(function(item) {
+                    return { id: item.id, labelKey: item.labelKey, bin: item.bin, sorted: false };
+                });
+
+                itemState.forEach(function(item, index) {
+                    var div = document.createElement('div');
+                    div.className = 'sort-item';
+                    div.textContent = getItemLabel(item);
+                    div.dataset.index = index;
+                    div.addEventListener('click', onItemClick);
+                    sortItems.appendChild(div);
+                });
+
+                bins.forEach(function(bin) {
+                    var binDiv = document.createElement('div');
+                    binDiv.className = 'sort-bin';
+                    binDiv.dataset.binId = bin.id;
+                    var label = getLabel(bin.labelKey);
+                    binDiv.innerHTML = '<div class="bin-label">' + label + '</div><div class="bin-items" id="binItems' + bin.id + '"></div>';
+                    sortBins.appendChild(binDiv);
+                });
+            }
+
+            function refreshSortLabels() {
+                var binLabels = sortBins.querySelectorAll('.bin-label');
+                bins.forEach(function(bin, idx) {
+                    if (binLabels[idx]) {
+                        binLabels[idx].textContent = getLabel(bin.labelKey);
+                    }
+                });
+
+                var sortItemEls = sortItems.querySelectorAll('.sort-item');
+                sortItemEls.forEach(function(el) {
+                    var index = parseInt(el.dataset.index);
+                    var item = itemState[index];
+                    if (item) {
+                        el.textContent = getItemLabel(item);
+                    }
+                });
+
+                bins.forEach(function(bin) {
+                    var binItemsContainer = document.getElementById('binItems' + bin.id);
+                    if (binItemsContainer) {
+                        var itemsInBin = binItemsContainer.querySelectorAll('.sort-item');
+                        itemsInBin.forEach(function(el) {
+                            var idx = parseInt(el.dataset.index);
+                            var item = itemState[idx];
+                            if (item) {
+                                el.textContent = getItemLabel(item);
+                            }
+                        });
+                    }
+                });
+            }
+
+            function onItemClick(e) {
+                if (!gameStarted) return;
+                var el = e.currentTarget;
+                var index = parseInt(el.dataset.index);
+                var item = itemState[index];
+                if (item.sorted) return;
+
+                for (var i = 0; i < bins.length; i++) {
+                    var binItems = document.getElementById('binItems' + bins[i].id);
+                    var currentItems = binItems ? binItems.querySelectorAll('.sort-item').length : 0;
+                    if (currentItems < 2 && bins[i].id === item.bin) {
+                        item.sorted = true;
+                        el.classList.add('sorted');
+                        el.removeEventListener('click', onItemClick);
+
+                        var newEl = document.createElement('div');
+                        newEl.className = 'sort-item sorted';
+                        newEl.textContent = getItemLabel(item);
+                        newEl.dataset.index = index;
+                        binItems.appendChild(newEl);
+
+                        sortedCount++;
+                        sortCount.textContent = sortedCount;
+                        feedback.textContent = getLabel('game5_feedback_correct');
+
+                        if (sortedCount === items.length) {
+                            winMessage.classList.remove('hidden');
+                            feedback.textContent = '';
+                        }
+                        return;
+                    }
+                }
+
+                feedback.textContent = getLabel('game5_feedback_wrong');
+                setTimeout(function() {
+                    feedback.textContent = '';
+                }, 800);
+            }
+
+            function resetGame5() {
+                gameStarted = true;
+                renderSortGame();
+                sortItems.querySelectorAll('.sort-item').forEach(function(el) {
+                    el.removeEventListener('click', onItemClick);
+                    el.addEventListener('click', onItemClick);
+                });
+                feedback.textContent = getLabel('game5_feedback_click');
+            }
+
+            function initGame5() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                gameStarted = true;
+                renderSortGame();
+                sortItems.querySelectorAll('.sort-item').forEach(function(el) {
+                    el.removeEventListener('click', onItemClick);
+                    el.addEventListener('click', onItemClick);
+                });
+                feedback.textContent = getLabel('game5_feedback_click');
+            }
+
+            startBtn.addEventListener('click', initGame5);
+            resetBtn.addEventListener('click', resetGame5);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    refreshSortLabels();
+                    var current = feedback.textContent;
+                    if (current === '👆 Click a potato and put it into the correct category' ||
+                        current === '👆 点击红薯，放入正确的分类中') {
+                        feedback.textContent = getLabel('game5_feedback_click');
+                    } else if (current === '✅ Sorted correctly! Continue～' ||
+                        current === '✅ 分类正确！继续～') {
+                        feedback.textContent = getLabel('game5_feedback_correct');
+                    }
+                }
+            });
+        })();
+
+        // ============================================================
+        // Game 6: Sudoku
+        // ============================================================
+        (function() {
+            var startBtn = document.getElementById('startGame6');
+            var gameContent = document.getElementById('game6Content');
+            var sudokuGrid = document.getElementById('sudokuGrid');
+            var sudokuCount = document.getElementById('sudokuCount');
+            var sudokuTotal = document.getElementById('sudokuTotal');
+            var feedback = document.getElementById('feedback6');
+            var resetBtn = document.getElementById('resetGame6');
+            var winMessage = document.getElementById('winMessage6');
+
+            var board = [];
+            var gameStarted = false;
+
+            function shuffle(arr) {
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+                return arr;
+            }
+
+            function generateBoard() {
+                var b = [
+                    [1, 1, 1],
+                    [1, 1, 1],
+                    [1, 1, 1]
+                ];
+                var rows = shuffle([0, 1, 2]);
+                var cols = shuffle([0, 1, 2]);
+                var result = [];
+                for (var i = 0; i < 3; i++) {
+                    result[i] = [];
+                    for (var j = 0; j < 3; j++) {
+                        result[i][j] = b[rows[i]][cols[j]];
+                    }
+                }
+                return result;
+            }
+
+            function renderSudoku() {
+                sudokuGrid.innerHTML = '';
+                board = generateBoard();
+                var filledCount = 0;
+                var totalCells = 9;
+                winMessage.classList.add('hidden');
+                feedback.textContent = getLabel('game6_feedback_click');
+
+                var hideCount = Math.floor(Math.random() * 4) + 3;
+                var positions = [];
+                for (var i = 0; i < 3; i++) {
+                    for (var j = 0; j < 3; j++) {
+                        positions.push({ r: i, c: j });
+                    }
+                }
+                var shuffledPos = shuffle(positions);
+                var hidden = {};
+                for (var k = 0; k < hideCount; k++) {
+                    var pos = shuffledPos[k];
+                    hidden[pos.r + ',' + pos.c] = true;
+                }
+
+                board.forEach(function(row, r) {
+                    row.forEach(function(val, c) {
+                        var cell = document.createElement('div');
+                        cell.className = 'sudoku-cell';
+                        cell.dataset.row = r;
+                        cell.dataset.col = c;
+                        var isHidden = hidden[r + ',' + c] || false;
+
+                        if (!isHidden && val === 1) {
+                            cell.textContent = '🍠';
+                            cell.classList.add('filled');
+                            filledCount++;
+                        } else if (!isHidden && val === 0) {
+                            cell.textContent = '';
+                            cell.classList.add('filled');
+                            filledCount++;
+                        } else if (isHidden && val === 1) {
+                            cell.textContent = '';
+                            cell.dataset.expected = '1';
+                            cell.addEventListener('click', sudokuCellClick);
+                        } else {
+                            cell.textContent = '';
+                            cell.dataset.expected = '0';
+                            cell.addEventListener('click', sudokuCellClick);
+                        }
+                        sudokuGrid.appendChild(cell);
+                    });
+                });
+
+                sudokuCount.textContent = filledCount;
+                sudokuTotal.textContent = totalCells;
+            }
+
+            function sudokuCellClick(e) {
+                if (!gameStarted) return;
+                var cell = e.currentTarget;
+                var row = parseInt(cell.dataset.row);
+                var col = parseInt(cell.dataset.col);
+
+                if (cell.textContent === '🍠') return;
+
+                var rowCount = 0;
+                var colCount = 0;
+                var children = sudokuGrid.children;
+                for (var i = 0; i < 3; i++) {
+                    var idx = row * 3 + i;
+                    if (children[idx] && children[idx].textContent === '🍠') rowCount++;
+                    var idx2 = i * 3 + col;
+                    if (children[idx2] && children[idx2].textContent === '🍠') colCount++;
+                }
+
+                if (rowCount >= 3) {
+                    feedback.textContent = getLabel('game6_feedback_row_full');
+                    setTimeout(function() {
+                        feedback.textContent = getLabel('game6_feedback_click');
+                    }, 800);
+                    return;
+                }
+                if (colCount >= 3) {
+                    feedback.textContent = getLabel('game6_feedback_col_full');
+                    setTimeout(function() {
+                        feedback.textContent = getLabel('game6_feedback_click');
+                    }, 800);
+                    return;
+                }
+
+                cell.textContent = '🍠';
+                cell.removeEventListener('click', sudokuCellClick);
+                cell.classList.add('filled');
+
+                var filled = 0;
+                for (var i = 0; i < 9; i++) {
+                    if (sudokuGrid.children[i].textContent === '🍠') filled++;
+                }
+                sudokuCount.textContent = filled;
+
+                if (filled === 9) {
+                    winMessage.classList.remove('hidden');
+                    feedback.textContent = getLabel('game6_feedback_win');
+                    for (var i = 0; i < 9; i++) {
+                        sudokuGrid.children[i].classList.add('success');
+                    }
+                } else {
+                    feedback.textContent = getLabel('game6_feedback_keep');
+                }
+            }
+
+            function resetGame6() {
+                if (gameStarted) renderSudoku();
+            }
+
+            function initGame6() {
+                startBtn.classList.add('hidden');
+                gameContent.classList.add('active');
+                gameStarted = true;
+                renderSudoku();
+            }
+
+            startBtn.addEventListener('click', initGame6);
+            resetBtn.addEventListener('click', resetGame6);
+
+            document.addEventListener('languageChanged', function() {
+                if (gameContent.classList.contains('active')) {
+                    var current = feedback.textContent;
+                    if (current === '🖱️ Click empty cells to place 🍠' ||
+                        current === '🖱️ 点击空格填入 🍠') {
+                        feedback.textContent = getLabel('game6_feedback_click');
+                    } else if (current === '✅ Keep filling the remaining cells!' ||
+                        current === '✅ 继续填入剩余空格！') {
+                        feedback.textContent = getLabel('game6_feedback_keep');
+                    } else if (current === '🎉 Sudoku complete! Awesome!' ||
+                        current === '🎉 数独完成！太棒了！ 🎉') {
+                        feedback.textContent = getLabel('game6_feedback_win');
+                    }
+                }
+            });
+        })();
+
+        // ============================================================
+        // Initialization
+        // ============================================================
+        function applyLanguage(lang) {
+            currentLang = lang;
+            window.currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+
+            var langLabel = document.getElementById('langLabel');
+            if (langLabel) langLabel.textContent = lang === 'zh' ? '中文' : 'English';
+
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang] !== undefined) {
+                    el.textContent = translations[key][lang];
+                }
+            });
+
+            document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            window.translations = translations;
+            window.currentLang = currentLang;
+            applyLanguage(currentLang);
+        });
+
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+        window.translations = translations;
+        window.currentLang = currentLang;
+    </script>
+
+</body>
+</html>

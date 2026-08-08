@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薯香基地 · 生产工艺</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* ===== 全局重置 & 导航 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
+        body { background: #fcf6ed; }
+        .wrapper { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+        .header { background: #6b3f2b; color: #fff; padding: 16px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .header .wrapper { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .logo h1 a { color: #f5d6b3; font-size: 28px; text-decoration: none; letter-spacing: 2px; font-weight: 700; }
+        .nav ul { display: flex; list-style: none; gap: 18px; flex-wrap: wrap; }
+        .nav ul li a { color: #f5e3d4; text-decoration: none; font-size: 16px; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; font-weight: 500; }
+        .nav ul li a:hover, .nav ul li a.active { border-bottom-color: #f5b183; color: #ffdbb5; }
+        .lang-switch { display: flex; align-items: center; gap: 6px; background: #8b5a3e; padding: 6px 16px; border-radius: 40px; cursor: pointer; font-weight: 500; transition: 0.2s; border: 1px solid #b58463; user-select: none; }
+        .lang-switch:hover { background: #a06f50; }
+        .lang-icon { font-size: 20px; }
+
+        /* ===== 生产工艺区域 ===== */
+        .produce-page { background: #fbf6ef; padding: 40px 0 80px; }
+        .produce-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page-title { text-align: center; padding: 20px 0 40px; }
+        .page-title h2 { font-size: 38px; color: #5a3e2b; letter-spacing: 4px; font-weight: 700; }
+        .page-title p { color: #8b6b4f; font-size: 16px; margin-top: 8px; letter-spacing: 2px; }
+
+        /* ===== 时间轴 ===== */
+        .timeline { position: relative; padding: 20px 0 30px; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 12px; transform: translateX(-50%); background: linear-gradient(to bottom, #7a9b6b, #b58a6b, #d9a066); border-radius: 20px; box-shadow: 0 0 20px rgba(181, 138, 107, 0.3); z-index: 1; }
+        .timeline::after { content: ''; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 0; height: 0; border-left: 28px solid transparent; border-right: 28px solid transparent; border-top: 40px solid #d9a066; z-index: 2; filter: drop-shadow(0 6px 10px rgba(217, 160, 102, 0.4)); }
+
+        /* ===== 每个时间轴项目 ===== */
+        .timeline-item {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 5;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 0.8s ease forwards;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.25s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.55s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.85s; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        .timeline-item:nth-child(odd) .item-content { order: 2; }
+        .timeline-item:nth-child(odd) .side-animation { order: 1; }
+        .timeline-item:nth-child(even) .item-content { order: 1; }
+        .timeline-item:nth-child(even) .side-animation { order: 2; }
+
+        /* ===== 节点圆点 & 时间标签 ===== */
+        .timeline-item .node-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 64px;
+            background: #ffffff;
+            border: 4px solid #b58a6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 0 8px rgba(181, 138, 107, 0.15);
+            z-index: 10;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .timeline-item .node-dot:hover { transform: translateX(-50%) scale(1.1); border-color: #d9a066; box-shadow: 0 0 0 12px rgba(217, 160, 102, 0.2); }
+
+        .timeline-item .time-tag {
+            position: absolute;
+            left: 50%;
+            top: 90px;
+            transform: translateX(-50%);
+            background: #5a3e2b;
+            color: #f5ede4;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 18px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(90, 62, 43, 0.25);
+        }
+
+        /* ===== 内容卡片 ===== */
+        .item-content {
+            flex: 1 1 calc(50% - 60px);
+            min-width: 280px;
+            max-width: calc(50% - 60px);
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 28px 28px;
+            box-shadow: 0 12px 40px rgba(90, 62, 43, 0.10);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(181, 138, 107, 0.15);
+        }
+        .item-content:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(90, 62, 43, 0.15); }
+
+        .item-content .img-wrap { width: 100%; height: 200px; border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: #e9ddd0; position: relative; }
+        .item-content .img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; background: #f3ebe2; }
+        .item-content .swiper { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+        .item-content .swiper-slide { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f3ebe2; }
+        .item-content .swiper-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .item-content .swiper-button-next, .item-content .swiper-button-prev { color: #5a3e2b; background: rgba(255, 255, 255, 0.6); width: 30px; height: 30px; border-radius: 50%; backdrop-filter: blur(2px); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .item-content .swiper-button-next::after, .item-content .swiper-button-prev::after { font-size: 14px; font-weight: 700; }
+        .item-content .swiper-pagination-bullet { background: #6b3f2b; opacity: 0.6; }
+        .item-content .swiper-pagination-bullet-active { background: #d9a066; opacity: 1; }
+
+        .item-content h3 { font-size: 22px; color: #3d2c1e; margin-bottom: 4px; font-weight: 700; }
+        .item-content .sub-title { font-size: 15px; color: #b58a6b; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.5px; }
+        .item-content p { color: #4f3f30; line-height: 1.8; font-size: 15px; margin-bottom: 12px; }
+        .item-content .data-badge { display: inline-block; background: #f5ede4; color: #7a5f48; padding: 4px 18px; border-radius: 30px; font-size: 13px; font-weight: 600; border: 1px solid #e0cdbb; }
+
+        /* ================================================================
+           侧边动画图 — 边缘虚化（中心清晰，边缘渐隐融合）
+           ================================================================ */
+        .side-animation {
+            flex: 0 1 calc(50% - 60px);
+            min-width: 200px;
+            max-width: calc(50% - 60px);
+            background: transparent;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            transition: transform 0.3s;
+            padding: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .side-animation:hover { transform: scale(1.02); }
+
+        /* 图片：中心清晰，边缘虚化渐隐 */
+        .side-animation img {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+            display: block;
+            border-radius: 16px;
+            background: transparent;
+            /* ===== 边缘虚化核心：径向渐变遮罩 ===== */
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at center, black 40%, transparent 88%);
+            mask-image: radial-gradient(ellipse 70% 60% at center, black 40%, transparent 88%);
+            -webkit-mask-composite: source-over;
+            mask-composite: add;
+            transition: mask-image 0.5s ease, -webkit-mask-image 0.5s ease;
+        }
+
+        /* 鼠标悬停时虚化减弱（边缘更实），图片更突出 */
+        .side-animation:hover img {
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at center, black 55%, transparent 92%);
+            mask-image: radial-gradient(ellipse 85% 75% at center, black 55%, transparent 92%);
+        }
+
+        /* 占位文字 */
+        .side-animation .placeholder {
+            font-size: 18px;
+            color: #8b6b4f;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 40px 20px;
+            background: #f5ede4;
+            border-radius: 16px;
+            width: 100%;
+        }
+        .side-animation .placeholder span { font-size: 48px; }
+
+        /* ===== 底部总结区 ===== */
+        .summary-area {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #5a3e2b, #7a5f48);
+            border-radius: 32px;
+            padding: 40px 48px;
+            color: #f5ede4;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 20px 50px rgba(90, 62, 43, 0.25);
+        }
+        .summary-area .quote { font-size: 22px; font-weight: 400; letter-spacing: 2px; line-height: 1.8; }
+        .summary-area .quote strong { font-weight: 700; color: #f5d6b3; }
+        .summary-area .sub-info { margin-top: 16px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .summary-area .sub-info span { background: rgba(255, 255, 255, 0.08); padding: 6px 24px; border-radius: 40px; font-size: 14px; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .timeline::before { left: 24px; }
+            .timeline::after { left: 24px; }
+            .timeline-item .node-dot { left: 24px; width: 52px; height: 52px; font-size: 22px; top: 10px; }
+            .timeline-item .time-tag { left: 90px; top: 16px; transform: none; font-size: 12px; padding: 2px 14px; }
+            .timeline-item { flex-direction: column; align-items: stretch; gap: 16px; }
+            .timeline-item:nth-child(odd) .item-content,
+            .timeline-item:nth-child(even) .item-content {
+                flex: 1 1 100%;
+                max-width: 100%;
+                margin-left: 70px !important;
+                order: 2;
+            }
+            .timeline-item:nth-child(odd) .side-animation,
+            .timeline-item:nth-child(even) .side-animation {
+                flex: 1 1 100%;
+                max-width: 100%;
+                margin-left: 70px !important;
+                order: 1;
+                min-height: 100px;
+            }
+            .timeline-item { margin-bottom: 50px; }
+            .summary-area { padding: 30px 20px; }
+            .summary-area .quote { font-size: 18px; }
+            .summary-area .sub-info { gap: 16px; }
+        }
+        @media (max-width: 500px) {
+            .item-content .img-wrap { height: 150px; }
+            .item-content { padding: 16px 18px 20px; }
+            .item-content h3 { font-size: 19px; }
+            .side-animation { min-height: 80px; padding: 2px; }
+            .side-animation img { max-height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 头部导航 ===== -->
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo"><h1><a href="./index.html">英德红薯</a></h1></div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" data-i18n="nav_policy">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" class="active" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 生产工艺主体 ===== -->
+    <div class="produce-page">
+        <div class="produce-wrapper">
+            <div class="page-title">
+                <h2 data-i18n="produce_title">🔧 从田间到餐桌 · 匠心工艺</h2>
+                <p data-i18n="produce_sub">全程可溯 · 每一道工序都是品质的承诺</p>
+            </div>
+
+            <div class="timeline">
+
+                <!-- ① 育苗 -->
+                <div class="timeline-item">
+                    <div class="node-dot">🌱</div>
+                    <div class="time-tag" data-i18n="step1_time">1月 – 3月</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <img src="images/step1.jpg" alt="育苗" />
+                        </div>
+                        <h3 data-i18n="step1_title">优选良种 · 从源头开始</h3>
+                        
+                        <p data-i18n="step1_text">英德红薯选用脱毒种苗，在智能温控大棚中精心培育，确保种苗无病毒、根系发达。为高产优质奠定第一道根基。</p>
+                        <span class="data-badge" data-i18n="step1_badge">🌾 自种+联种基地 2.1万亩</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation1.gif" alt="育苗动画" />
+                    </div>
+                </div>
+
+                <!-- ② 大田 -->
+                <div class="timeline-item">
+                    <div class="node-dot">☀️</div>
+                    <div class="time-tag" data-i18n="step2_time">4月 – 8月</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <img src="images/step2.jpg" alt="大田生长" />
+                        </div>
+                        <h3 data-i18n="step2_title">自然生长 · 汲取大地养分</h3>
+                        <div class="sub-title" data-i18n="step2_sub">粤北气候 · 昼夜温差大</div>
+                        <p data-i18n="step2_text">英德地处粤北，昼夜温差显著，利于糖分积累。推广绿色栽培，减少化肥农药，让红薯在自然环境中充分生长，造就粉糯香甜的独特口感。</p>
+                        <span class="data-badge" data-i18n="step2_badge">📈 年产量 2.6万吨 · 产值超1亿</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation2.gif" alt="大田动画" />
+                    </div>
+                </div>
+
+                <!-- ③ 采收 -->
+                <div class="timeline-item">
+                    <div class="node-dot">🧺</div>
+                    <div class="time-tag" data-i18n="step3_time">9月 – 10月</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <div class="swiper mySwiperStep3">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><img src="images/harvest1.jpg" alt="采收场景1" /></div>
+                                    <div class="swiper-slide"><img src="images/harvest2.jpg" alt="人工初选" /></div>
+                                </div>
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="step3_title">适时采收 · 精挑细选</h3>
+                        <div class="sub-title" data-i18n="step3_sub">最佳成熟度 · 新鲜锁定</div>
+                        <p data-i18n="step3_text">于最佳成熟期采收，立即人工初选，剔除损伤、虫眼或霉变薯块，只留品相完好的优质红薯，从田间到工厂争分夺秒。</p>
+                        <span class="data-badge" data-i18n="step3_badge">⏳ 采收黄金期 · 新鲜直达</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation3.gif" alt="采收动画" />
+                    </div>
+                </div>
+
+                <!-- ④ 清洗切制 -->
+                <div class="timeline-item">
+                    <div class="node-dot">💧</div>
+                    <div class="time-tag" data-i18n="step4_time">采收后 48h 内</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <div class="swiper mySwiperStep4">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><img src="images/clean1.jpg" alt="高压喷淋" /></div>
+                                    <div class="swiper-slide"><img src="images/clean2.jpg" alt="精细切制" /></div>
+                                </div>
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="step4_title">深层清洗 · 精细切制</h3>
+                        <div class="sub-title" data-i18n="step4_sub">多级清洗 + 洁净车间</div>
+                        <p data-i18n="step4_text">多级高压喷淋彻底去除泥沙，再依产品类型切块、切条或打浆。全程在洁净车间完成，确保原料卫生安全。</p>
+                        <span class="data-badge" data-i18n="step4_badge">⚙️ 自动化流水线 · 高效洁净</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation4.gif" alt="清洗动画" />
+                    </div>
+                </div>
+
+                <!-- ⑤ 三蒸三晒 -->
+                <div class="timeline-item">
+                    <div class="node-dot">🔥</div>
+                    <div class="time-tag" data-i18n="step5_time">核心工艺</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <div class="swiper mySwiperStep5">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><img src="images/steam1.jpg" alt="第一次蒸煮" /></div>
+                                    <div class="swiper-slide"><img src="images/sun1.jpg" alt="第一次晾晒" /></div>
+                                    <div class="swiper-slide"><img src="images/steam2.jpg" alt="第二次蒸煮" /></div>
+                                    <div class="swiper-slide"><img src="images/sun2.jpg" alt="第二次晾晒" /></div>
+                                    <div class="swiper-slide"><img src="images/steam3.jpg" alt="第三次蒸煮" /></div>
+                                    <div class="swiper-slide"><img src="images/sun3.jpg" alt="第三次晾晒 · 成品" /></div>
+                                </div>
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="step5_title">三蒸三晒 · 匠心成就经典</h3>
+                        <div class="sub-title" data-i18n="step5_sub">传统古法 · 糖分充分转化</div>
+                        <p data-i18n="step5_text">英德红薯干的灵魂在于"三蒸三晒"。三次蒸煮与晾晒交替，水分缓慢蒸发，糖分充分转化，最终呈现软糯香甜、筋道弹牙的独特口感。每一片都凝聚时间与匠心。</p>
+                        <span class="data-badge" data-i18n="step5_badge">🏭 日处理鲜薯 200吨 · 全国最大无添加生产线</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation5.gif" alt="蒸晒动画" />
+                    </div>
+                </div>
+
+                <!-- ⑥ 品控包装 -->
+                <div class="timeline-item">
+                    <div class="node-dot">✅</div>
+                    <div class="time-tag" data-i18n="step6_time">最终环节</div>
+                    <div class="item-content">
+                        <div class="img-wrap">
+                            <div class="swiper mySwiperStep6">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><img src="images/test1.jpg" alt="微生物检测" /></div>
+                                    <div class="swiper-slide"><img src="images/test2.jpg" alt="糖度检测" /></div>
+                                    <div class="swiper-slide"><img src="images/pack1.jpg" alt="充氮包装" /></div>
+                                    <div class="swiper-slide"><img src="images/trace.jpg" alt="可追溯标签" /></div>
+                                </div>
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="step6_title">严控品质 · 从农场到餐桌</h3>
+                        <div class="sub-title" data-i18n="step6_sub">多重检测 + 可追溯系统</div>
+                        <p data-i18n="step6_text">成品历经微生物、水分、糖度等多重检测，确保符合食安标准。充氮保鲜或真空封装，锁住新鲜美味，送达消费者手中。</p>
+                        <span class="data-badge" data-i18n="step6_badge">🔍 全程可追溯 · 安心享用</span>
+                    </div>
+                    <div class="side-animation">
+                        <img src="images/animation6.gif" alt="品控动画" />
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 底部总结 -->
+            <div class="summary-area">
+                <div class="quote" data-i18n="summary_quote">
+                    <strong>"从一粒种苗到一片薯干"</strong><br>
+                    英德红薯遵循自然农法，融合传统匠心与现代科技，将大地的甘甜完整呈现。
+                </div>
+                <div class="sub-info">
+                    <span data-i18n="summary_tag1">🌱 脱毒种苗 · 绿色种植</span>
+                    <span data-i18n="summary_tag2">🔥 三蒸三晒 · 古法传承</span>
+                    <span data-i18n="summary_tag3">🏆 商务部农村直播电商优秀案例</span>
+                    <span data-i18n="summary_tag4">📱 1.4万家经销网点 · 抖音18个月榜首</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            new Swiper('.mySwiperStep3', {
+                loop: true,
+                autoplay: { delay: 2500, disableOnInteraction: false },
+                pagination: { el: '.mySwiperStep3 .swiper-pagination', clickable: true },
+                navigation: { nextEl: '.mySwiperStep3 .swiper-button-next', prevEl: '.mySwiperStep3 .swiper-button-prev' }
+            });
+            new Swiper('.mySwiperStep4', {
+                loop: true,
+                autoplay: { delay: 2500, disableOnInteraction: false },
+                pagination: { el: '.mySwiperStep4 .swiper-pagination', clickable: true },
+                navigation: { nextEl: '.mySwiperStep4 .swiper-button-next', prevEl: '.mySwiperStep4 .swiper-button-prev' }
+            });
+            new Swiper('.mySwiperStep5', {
+                loop: true,
+                autoplay: { delay: 2200, disableOnInteraction: false },
+                pagination: { el: '.mySwiperStep5 .swiper-pagination', clickable: true },
+                navigation: { nextEl: '.mySwiperStep5 .swiper-button-next', prevEl: '.mySwiperStep5 .swiper-button-prev' }
+            });
+            new Swiper('.mySwiperStep6', {
+                loop: true,
+                autoplay: { delay: 2500, disableOnInteraction: false },
+                pagination: { el: '.mySwiperStep6 .swiper-pagination', clickable: true },
+                navigation: { nextEl: '.mySwiperStep6 .swiper-button-next', prevEl: '.mySwiperStep6 .swiper-button-prev' }
+            });
+        });
+
+        // ===== 多语言系统 =====
+        let currentLang = localStorage.getItem('siteLang') || 'zh';
+        const translations = {
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_policy': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+            'produce_title': { zh: '🔧 从田间到餐桌 · 匠心工艺', en: '🔧 From Farm to Table · Craftsmanship' },
+            'produce_sub': { zh: '全程可溯 · 每一道工序都是品质的承诺', en: 'Traceable · Every Step is a Quality Promise' },
+            'step1_time': { zh: '1月 – 3月', en: 'Jan – Mar' },
+            'step1_title': { zh: '优选良种 · 从源头开始', en: 'Selecting Quality Seeds · From the Source' },
+            
+            'step1_text': { zh: '英德红薯选用脱毒种苗，在智能温控大棚中精心培育，确保种苗无病毒、根系发达。为高产优质奠定第一道根基。', en: 'Virus-free seedlings cultivated in intelligent greenhouses, ensuring robust growth and high yield.' },
+            'step1_badge': { zh: '🌾 自种+联种基地 2.1万亩', en: '🌾 21,000 mu planting base' },
+            'step2_time': { zh: '4月 – 8月', en: 'Apr – Aug' },
+            'step2_title': { zh: '自然生长 · 汲取大地养分', en: 'Natural Growth · Absorbing Nutrients' },
+            'step2_sub': { zh: '粤北气候 · 昼夜温差大', en: 'Northern Guangdong · Large Temperature Difference' },
+            'step2_text': { zh: '英德地处粤北，昼夜温差显著，利于糖分积累。推广绿色栽培，减少化肥农药，让红薯在自然环境中充分生长，造就粉糯香甜的独特口感。', en: 'Northern Guangdong climate favors sugar accumulation. Green cultivation reduces chemicals.' },
+            'step2_badge': { zh: '📈 年产量 2.6万吨 · 产值超1亿', en: '📈 26,000 tons/year · Value 100M+' },
+            'step3_time': { zh: '9月 – 10月', en: 'Sep – Oct' },
+            'step3_title': { zh: '适时采收 · 精挑细选', en: 'Timely Harvest · Careful Selection' },
+            'step3_sub': { zh: '最佳成熟度 · 新鲜锁定', en: 'Optimal Ripeness · Freshness Locked' },
+            'step3_text': { zh: '于最佳成熟期采收，立即人工初选，剔除损伤、虫眼或霉变薯块，只留品相完好的优质红薯，从田间到工厂争分夺秒。', en: 'Harvest at optimal ripeness, manual selection removes damaged or moldy ones.' },
+            'step3_badge': { zh: '⏳ 采收黄金期 · 新鲜直达', en: '⏳ Golden Harvest · Fresh Delivery' },
+            'step4_time': { zh: '采收后 48h 内', en: 'Within 48h After Harvest' },
+            'step4_title': { zh: '深层清洗 · 精细切制', en: 'Deep Cleaning · Fine Cutting' },
+            'step4_sub': { zh: '多级清洗 + 洁净车间', en: 'Multi-stage Cleaning + Clean Workshop' },
+            'step4_text': { zh: '多级高压喷淋彻底去除泥沙，再依产品类型切块、切条或打浆。全程在洁净车间完成，确保原料卫生安全。', en: 'Multi-stage high-pressure spray removes mud, then cutting or pulping in clean workshop.' },
+            'step4_badge': { zh: '⚙️ 自动化流水线 · 高效洁净', en: '⚙️ Automated Line · Efficient & Clean' },
+            'step5_time': { zh: '核心工艺', en: 'Core Process' },
+            'step5_title': { zh: '三蒸三晒 · 匠心成就经典', en: 'Three Steams & Suns · Craftsmanship' },
+            'step5_sub': { zh: '传统古法 · 糖分充分转化', en: 'Traditional · Full Sugar Conversion' },
+            'step5_text': { zh: '英德红薯干的灵魂在于"三蒸三晒"。三次蒸煮与晾晒交替，水分缓慢蒸发，糖分充分转化，最终呈现软糯香甜、筋道弹牙的独特口感。每一片都凝聚时间与匠心。', en: 'The soul lies in "Three Steams & Suns". Slow moisture evaporation, full sugar conversion.' },
+            'step5_badge': { zh: '🏭 日处理鲜薯 200吨 · 全国最大无添加生产线', en: '🏭 200 tons/day · Largest additive-free line' },
+            'step6_time': { zh: '最终环节', en: 'Final Stage' },
+            'step6_title': { zh: '严控品质 · 从农场到餐桌', en: 'Strict Quality Control · Farm to Table' },
+            'step6_sub': { zh: '多重检测 + 可追溯系统', en: 'Multiple Tests + Traceability' },
+            'step6_text': { zh: '成品历经微生物、水分、糖度等多重检测，确保符合食安标准。充氮保鲜或真空封装，锁住新鲜美味，送达消费者手中。', en: 'Finished products undergo multiple tests, nitrogen or vacuum packing preserves freshness.' },
+            'step6_badge': { zh: '🔍 全程可追溯 · 安心享用', en: '🔍 Fully Traceable · Enjoy with Peace' },
+            'summary_quote': { zh: '"从一粒种苗到一片薯干"<br>英德红薯遵循自然农法，融合传统匠心与现代科技，将大地的甘甜完整呈现。', en: '"From a Seedling to a Dried Sweet Potato"<br>Nature farming, tradition & technology.' },
+            'summary_tag1': { zh: '🌱 脱毒种苗 · 绿色种植', en: '🌱 Virus-free Seedlings · Green Farming' },
+            'summary_tag2': { zh: '🔥 三蒸三晒 · 古法传承', en: '🔥 Three Steams & Suns · Heritage' },
+            'summary_tag3': { zh: '🏆 商务部农村直播电商优秀案例', en: '🏆 Ministry of Commerce E-commerce Case' },
+            'summary_tag4': { zh: '📱 1.4万家经销网点 · 抖音18个月榜首', en: '📱 14k outlets · Douyin #1 for 18 months' }
+        };
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            const label = document.getElementById('langLabel');
+            if (label) label.textContent = lang === 'zh' ? '中文' : 'English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang] !== undefined) {
+                    el.innerHTML = translations[key][lang];
+                }
+            });
+        }
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+        }
+        document.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
+        window.toggleLanguage = toggleLanguage;
+    </script>
+</body>
+</html>

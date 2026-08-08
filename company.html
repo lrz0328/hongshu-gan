@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司简介 · 英德红薯</title>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+            color: #2d1a0e;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+        .company-profile {
+            padding: 30px 0 50px;
+        }
+        .hero-slider {
+            width: 100%;
+            border-radius: 40px;
+            overflow: hidden;
+            margin-bottom: 36px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            position: relative;
+            background: #1a0f0a;
+            aspect-ratio: 16/7;
+            min-height: 220px;
+        }
+        .hero-slider .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        .hero-slider .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a0f0a;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .hero-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-slider .swiper-pagination {
+            --swiper-pagination-color: #f5d6b3;
+            --swiper-pagination-bullet-inactive-color: #fff;
+            --swiper-pagination-bullet-inactive-opacity: 0.6;
+        }
+        .hero-slider .swiper-button-next,
+        .hero-slider .swiper-button-prev {
+            color: #f5d6b3;
+            background: rgba(0,0,0,0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+        .hero-slider .swiper-button-next:after,
+        .hero-slider .swiper-button-prev:after {
+            font-size: 18px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 20px 0 40px;
+        }
+        .stat-item {
+            background: #fffcf7;
+            border-radius: 32px;
+            padding: 28px 16px 22px;
+            text-align: center;
+            border: 1px solid #efddd0;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+            transition: 0.2s;
+        }
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 38px;
+            font-weight: 700;
+            color: #6b3f2b;
+            letter-spacing: 1px;
+        }
+        .stat-label {
+            font-size: 15px;
+            color: #5a3826;
+            margin-top: 8px;
+            font-weight: 500;
+            border-top: 1px dashed #e4cebc;
+            padding-top: 10px;
+        }
+        .profile-duo {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0 40px;
+            flex-wrap: wrap;
+        }
+        .profile-duo > div {
+            flex: 1 1 280px;
+            background: #fffcf7;
+            border-radius: 32px;
+            padding: 28px 24px;
+            border: 1px solid #efddd0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3d2416;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #f0ddd0;
+            padding-bottom: 12px;
+        }
+        .section-title .title-icon {
+            background: #6b3f2b;
+            color: #f5d6b3;
+            font-size: 18px;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            flex-shrink: 0;
+            font-style: normal;
+        }
+        .section-title .title-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3d2416;
+            display: inline;
+        }
+        .founder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .founder-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px dashed #f0e3d8;
+            padding-bottom: 16px;
+        }
+        .founder-item:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+        .founder-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 48px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #f0ddd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #8b5a3e;
+            font-weight: 600;
+            border: 2px solid #dbbca3;
+        }
+        .founder-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+        }
+        .founder-photo.no-img {
+            background: #f0ddd0;
+        }
+        .founder-item:first-child .founder-photo,
+        .founder-item:last-child .founder-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 40px;
+            font-size: 28px;
+        }
+        .founder-item:first-child {
+            padding-top: 8px;
+        }
+        .founder-item:first-child .founder-photo {
+            align-self: flex-start;
+            margin-top: 6px;
+        }
+        .founder-item:last-child {
+            padding-top: 8px;
+        }
+        .founder-item:last-child .founder-photo {
+            align-self: flex-start;
+            margin-top: 6px;
+        }
+        .founder-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #3d2416;
+        }
+        .founder-info p {
+            font-size: 14px;
+            color: #5a3826;
+            line-height: 1.5;
+            margin-top: 3px;
+        }
+        .expert-row {
+            display: flex;
+            gap: 24px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .expert-card {
+            flex: 1 1 180px;
+            background: #f9f1e9;
+            border-radius: 24px;
+            padding: 18px 16px;
+            text-align: center;
+        }
+        .expert-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 40px;
+            background: #dbbca3;
+            margin: 0 auto 10px;
+            border: 2px solid #b58463;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #4d2e1e;
+        }
+        .expert-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+        }
+        .expert-photo.no-img {
+            background: #dbbca3;
+        }
+        .expert-card h4 {
+            font-size: 16px;
+            color: #3d2416;
+        }
+        .expert-card p {
+            font-size: 13px;
+            color: #5a3826;
+            margin-top: 4px;
+        }
+        .honor-tag {
+            display: inline-block;
+            background: #f5e8da;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4d2e1e;
+            margin: 4px 4px 4px 0;
+        }
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0 40px;
+        }
+        .cert-item {
+            background: #fffcf7;
+            border-radius: 28px;
+            padding: 16px 12px 18px;
+            border: 1px solid #efddd0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: 0.2s;
+        }
+        .cert-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .cert-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            border: 1px solid #e4cebc;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+        .cert-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            display: block;
+        }
+        .cert-photo.no-img {
+            background: #ffffff;
+            background-image: radial-gradient(circle at 30% 30%, #e8ddd0 1px, transparent 1px);
+            background-size: 30px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #6b3f2b;
+        }
+        .cert-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3d2416;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        .cert-label small {
+            font-weight: 400;
+            color: #5a3826;
+            display: block;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .social-impact {
+            background: #fffcf7;
+            border-radius: 32px;
+            padding: 32px 28px;
+            border: 1px solid #efddd0;
+            margin: 30px 0 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 16px 0 10px;
+        }
+        .impact-item {
+            text-align: center;
+            background: #fcf3ea;
+            padding: 20px 10px;
+            border-radius: 28px;
+        }
+        .impact-number {
+            font-size: 34px;
+            font-weight: 700;
+            color: #6b3f2b;
+        }
+        .impact-label {
+            font-size: 15px;
+            color: #4d2e1e;
+            margin-top: 6px;
+        }
+        .media-quote {
+            margin-top: 28px;
+            padding: 20px 24px;
+            background: #f5e8da;
+            border-radius: 40px 12px 40px 12px;
+            font-size: 18px;
+            font-weight: 400;
+            color: #3d2416;
+            text-align: center;
+            border-left: 6px solid #b58463;
+        }
+        .media-quote i {
+            font-style: italic;
+            opacity: 0.9;
+        }
+        .footer-chain {
+            text-align: center;
+            padding: 18px 0 10px;
+            font-size: 16px;
+            color: #5a3826;
+            border-top: 1px solid #efddd0;
+            margin-top: 10px;
+        }
+        .footer-chain span {
+            background: #f0ddd0;
+            padding: 6px 24px;
+            border-radius: 60px;
+            letter-spacing: 2px;
+        }
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .certificate-grid { grid-template-columns: repeat(2, 1fr); }
+            .impact-grid { grid-template-columns: 1fr 1fr; }
+            .hero-slider { aspect-ratio: 16/6; min-height: 180px; }
+        }
+        @media (max-width: 600px) {
+            .hero-slider { aspect-ratio: 16/5; min-height: 140px; }
+            .hero-slider .swiper-button-next,
+            .hero-slider .swiper-button-prev {
+                width: 28px;
+                height: 28px;
+            }
+            .hero-slider .swiper-button-next:after,
+            .hero-slider .swiper-button-prev:after {
+                font-size: 14px;
+            }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .certificate-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .profile-duo { flex-direction: column; }
+            .expert-row { flex-direction: column; align-items: center; }
+            .founder-photo {
+                width: 72px !important;
+                height: 72px !important;
+                border-radius: 36px !important;
+                font-size: 26px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="#">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" class="active" data-i18n="nav_company">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="company-profile wrapper">
+
+        <!-- ===== 顶部轮播图：1个视频(外链) + 1张图片 ===== -->
+        <div class="hero-slider">
+            <div class="swiper heroSwiper">
+                <div class="swiper-wrapper">
+                    <!-- 视频 slide（B站外链 - 背景填充 + 图片完整显示） -->
+                    <div class="swiper-slide" style="position:relative;overflow:hidden;background:#1a0f0a;">
+                        <a href="https://www.bilibili.com/video/BV128uh6xEam" target="_blank" style="display:block;width:100%;height:100%;text-decoration:none;position:relative;overflow:hidden;">
+                            <div style="position:absolute;top:-10%;left:-10%;width:120%;height:120%;background:url('images/company_intro_cover.jpg') center/cover no-repeat;filter:blur(20px) brightness(0.6);"></div>
+                            <img src="images/company_intro_cover.jpg" alt="公司简介视频" style="position:relative;width:100%;height:100%;object-fit:contain;display:block;z-index:1;">
+                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;background:rgba(255,255,255,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#3d2819;box-shadow:0 4px 24px rgba(0,0,0,0.4);z-index:2;">▶</div>
+                            <div style="position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:3px 12px;border-radius:14px;z-index:2;">B站观看</div>
+                        </a>
+                    </div>
+                    <!-- 图片 slide -->
+                    <div class="swiper-slide">
+                        <img src="images/company-banner.jpg" alt="公司风采" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22%3E%3Crect width=%22800%22 height=%22400%22 fill=%22%236b3f2b%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f5d6b3%22 font-size=%2230%22%3E公司风采%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <!-- 核心数据 -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-i18n="stat1_num">2.1<span style="font-size:24px;">万亩</span></div>
+                <div class="stat-label" data-i18n="stat1_label">自种·联种·订单基地</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-i18n="stat2_num">1.4<span style="font-size:24px;">万家</span></div>
+                <div class="stat-label" data-i18n="stat2_label">实体经销网点</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-i18n="stat3_num">1.8<span style="font-size:24px;">亿+</span></div>
+                <div class="stat-label" data-i18n="stat3_label">累计销售总额</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-i18n="stat4_num">200<span style="font-size:24px;">吨/日</span></div>
+                <div class="stat-label" data-i18n="stat4_label">番薯加工高峰产能</div>
+            </div>
+        </div>
+
+        <!-- 创始人 + 专家 -->
+        <div class="profile-duo">
+            <div>
+                <div class="section-title">
+                    <span class="title-icon">👥</span>
+                    <span class="title-text" data-i18n="founder_title">创始人团队</span>
+                </div>
+                <div class="founder-list">
+                    <div class="founder-item">
+                        <div class="founder-photo no-img">
+                            <img src="images/xieguoxian.jpg" alt="谢国贤" onerror="this.style.display='none';this.parentElement.textContent='谢'">
+                        </div>
+                        <div class="founder-info">
+                            <h4 data-i18n="founder1_name">谢国贤 · 创始人</h4>
+                            <p data-i18n="founder1_desc">第六届中国甘薯博览会"甘薯大王" · 英德市连江口镇三井村委产业发展第一书记 · 广东省农村乡土专家</p>
+                        </div>
+                    </div>
+                    <div class="founder-item">
+                        <div class="founder-photo no-img">
+                            <img src="images/lingyan.jpg" alt="凌燕" onerror="this.style.display='none';this.parentElement.textContent='凌'">
+                        </div>
+                        <div class="founder-info">
+                            <h4 data-i18n="founder2_name">凌燕 · 联合创始人</h4>
+                            <p data-i18n="founder2_desc">广东外语外贸大学 · 广东省农村乡土专家 · 农业部农民教育培训专家讲师 · 广东省电子商务师</p>
+                        </div>
+                    </div>
+                    <div class="founder-item">
+                        <div class="founder-photo no-img">
+                            <img src="images/zhangbangjian.jpg" alt="张邦健" onerror="this.style.display='none';this.parentElement.textContent='张'">
+                        </div>
+                        <div class="founder-info">
+                            <h4 data-i18n="founder3_name">张邦健 · 联合创始人</h4>
+                            <p data-i18n="founder3_desc">广东省创业导师 · 数字农业经营管理高级工程师 · 国家一级电子商务高级技师</p>
+                        </div>
+                    </div>
+                    <div class="founder-item">
+                        <div class="founder-photo no-img">
+                            <img src="images/zhaodanxia.jpg" alt="赵丹霞" onerror="this.style.display='none';this.parentElement.textContent='赵'">
+                        </div>
+                        <div class="founder-info">
+                            <h4 data-i18n="founder4_name">赵丹霞 · 联合创始人</h4>
+                            <p data-i18n="founder4_desc">9年电商从业经验 · 10年资深财务经验</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-title">
+                    <span class="title-icon">🏅</span>
+                    <span class="title-text" data-i18n="honor_title">荣誉 & 专家顾问</span>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <span class="honor-tag" data-i18n="honor1">🏆 抖音18个月霸榜销量冠军</span>
+                    <span class="honor-tag" data-i18n="honor2">📦 2024农村直播电商优秀案例</span>
+                    <span class="honor-tag" data-i18n="honor3">🌟 广东省农村电商杰出贡献奖</span>
+                    <span class="honor-tag" data-i18n="honor4">🏅 中国甘薯大王</span>
+                    <span class="honor-tag" data-i18n="honor5">🏛️ 英德市重点农业龙头企业</span>
+                </div>
+                <div class="expert-row">
+                    <div class="expert-card">
+                        <div class="expert-photo no-img">
+                            <img src="images/wangqingmei.jpg" alt="王庆美" onerror="this.style.display='none';this.parentElement.textContent='🌾'">
+                        </div>
+                        <h4 data-i18n="expert1_name">王庆美 博士</h4>
+                        <p data-i18n="expert1_desc">种植技术专家<br><span style="font-size:12px; color:#6b4d36;" data-i18n="expert1_sub">山东省农科院甘薯团队学术带头人</span></p>
+                    </div>
+                    <div class="expert-card">
+                        <div class="expert-photo no-img">
+                            <img src="images/bianxiaofeng.jpg" alt="边小锋" onerror="this.style.display='none';this.parentElement.textContent='🔬'">
+                        </div>
+                        <h4 data-i18n="expert2_name">边小锋 博士</h4>
+                        <p data-i18n="expert2_desc">加工技术专家<br><span style="font-size:12px; color:#6b4d36;" data-i18n="expert2_sub">江苏省农科院粮食作物研究所副所长</span></p>
+                    </div>
+                </div>
+                <div style="margin-top: 16px; background: #fcf3ea; border-radius: 20px; padding: 14px 18px;">
+                    <p style="font-weight:500; color:#4d2e1e;" data-i18n="influencer_text">🧑‍🤝‍🧑 全国合作网红达人 <strong style="color:#6b3f2b;">超3000人</strong></p>
+                    <p style="font-size:14px; color:#5a3826;" data-i18n="influencer_sub">视频号、抖音、公众号全渠道覆盖</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 奖杯 + 资质证书 -->
+        <div style="margin: 20px 0 10px;">
+            <div class="section-title" style="border-bottom-color: #dbbca3;">
+                <span class="title-icon">🏆</span>
+                <span class="title-text" data-i18n="cert_title">荣誉奖杯 & 资质认证</span>
+            </div>
+        </div>
+        <div class="certificate-grid">
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/trophy1.jpg" alt="甘薯大王奖杯" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='🏆'">
+                </div>
+                <div class="cert-label" data-i18n="cert1">甘薯大王</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/trophy2.jpg" alt="英德市重点农业龙头企业" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='🏆'">
+                </div>
+                <div class="cert-label" data-i18n="cert2">英德市重点农业龙头企业</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/trophy3.jpg" alt="第七届广东农电奖先锋企业奖" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='🏆'">
+                </div>
+                <div class="cert-label" data-i18n="cert3">第七届广东"农电奖"<br><small data-i18n="cert3_sub">先锋企业奖</small></div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/trophy4.jpg" alt="英州杯创新创业大赛金奖" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='🏆'">
+                </div>
+                <div class="cert-label" data-i18n="cert4">2024英德市"英州杯"<br><small data-i18n="cert4_sub">创新创业大赛金奖</small></div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/license-production.jpg" alt="生产许可证" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='📜'">
+                </div>
+                <div class="cert-label" data-i18n="cert5">生产许可证<br><small data-i18n="cert5_sub">薯类和膨化食品</small></div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/license-export.jpg" alt="出口资质" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='📜'">
+                </div>
+                <div class="cert-label" data-i18n="cert6">出口资质</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/cert-nutrition.jpg" alt="营养成分检测" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='📜'">
+                </div>
+                <div class="cert-label" data-i18n="cert7">食品营养成分检测</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-photo no-img">
+                    <img src="images/cert-additive-pesticide.jpg" alt="添加剂及农残检测" onerror="this.parentElement.classList.add('no-img');this.parentElement.textContent='📜'">
+                </div>
+                <div class="cert-label" data-i18n="cert8">添加剂 & 农残检测</div>
+            </div>
+        </div>
+
+        <!-- 社会效益 -->
+        <div class="social-impact">
+            <div class="section-title" style="border-bottom-color: #dbbca3;">
+                <span class="title-icon">🌱</span>
+                <span class="title-text" data-i18n="social_title">社会效益 · 乡村振兴</span>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-number" data-i18n="social1_num">6000+</div>
+                    <div class="impact-label" data-i18n="social1_label">带动红薯种植人数</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number" data-i18n="social2_num">1500+</div>
+                    <div class="impact-label" data-i18n="social2_label">解决就业人数</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number" data-i18n="social3_num">3000万+</div>
+                    <div class="impact-label" data-i18n="social3_label">带动村民增收</div>
+                </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:12px; justify-content:space-between;">
+                <span style="background:#f0ddd0; padding:6px 18px; border-radius:40px; font-weight:500;" data-i18n="social_tag1">🏘️ 解决12条村人口就业</span>
+                <span style="background:#f0ddd0; padding:6px 18px; border-radius:40px; font-weight:500;" data-i18n="social_tag2">🌾 盘活1200多亩闲置地</span>
+                <span style="background:#f0ddd0; padding:6px 18px; border-radius:40px; font-weight:500;" data-i18n="social_tag3">🏭 全国最大无添加生产线</span>
+            </div>
+            <div class="media-quote">
+                <i data-i18n="quote_text">"红心似火藏质朴，薯香满溢润人间"</i> <br style="display:none;">
+                <span style="font-size:16px; font-weight:300; display:block; margin-top:8px;" data-i18n="quote_source">—— 南方日报 · 清远日报 专题报道</span>
+            </div>
+            <div style="margin-top:20px; display: flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+                <span style="background:#4d2e1e; color:#f5d6b3; padding:4px 20px; border-radius:40px; font-size:14px;" data-i18n="badge1">🏭 年处理鲜薯 2.4万吨</span>
+                <span style="background:#4d2e1e; color:#f5d6b3; padding:4px 20px; border-radius:40px; font-size:14px;" data-i18n="badge2">📦 日制作番薯干 8万斤</span>
+                <span style="background:#4d2e1e; color:#f5d6b3; padding:4px 20px; border-radius:40px; font-size:14px;" data-i18n="badge3">🌾 加工厂占地 38亩</span>
+            </div>
+        </div>
+
+        <div class="footer-chain">
+            <span data-i18n="footer_tag">🌱 种植 · 加工 · 销售 三产融合全产业链</span>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroSwiper = new Swiper('.heroSwiper', {
+                loop: true,
+                autoplay: false,
+                pagination: {
+                    el: '.heroSwiper .swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.heroSwiper .swiper-button-next',
+                    prevEl: '.heroSwiper .swiper-button-prev',
+                },
+                effect: 'fade',
+                fadeEffect: {
+                    crossFade: true
+                }
+            });
+
+            var currentLang = localStorage.getItem('siteLang') || 'zh';
+
+            var translations = {
+                'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+                'nav_company': { zh: '🏠公司简介', en: '🏠 Company' },
+                'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+                'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+                'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+                'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+                'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+                'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+                'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+                'stat1_num': { zh: '2.1<span style="font-size:24px;">万亩</span>', en: '2.1<span style="font-size:24px;">mu</span>' },
+                'stat1_label': { zh: '自种·联种·订单基地', en: 'Self·Joint·Contract Bases' },
+                'stat2_num': { zh: '1.4<span style="font-size:24px;">万家</span>', en: '14,000<span style="font-size:24px;"></span>' },
+                'stat2_label': { zh: '实体经销网点', en: 'Physical Outlets' },
+                'stat3_num': { zh: '1.8<span style="font-size:24px;">亿+</span>', en: '1.8<span style="font-size:24px;">B+</span>' },
+                'stat3_label': { zh: '累计销售总额', en: 'Total Sales' },
+                'stat4_num': { zh: '200<span style="font-size:24px;">吨/日</span>', en: '200<span style="font-size:24px;">tons/day</span>' },
+                'stat4_label': { zh: '番薯加工高峰产能', en: 'Peak Processing Capacity' },
+                'founder_title': { zh: '创始人团队', en: 'Founder Team' },
+                'founder1_name': { zh: '谢国贤 · 创始人', en: 'Xie Guoxian · Founder' },
+                'founder1_desc': { zh: '第六届中国甘薯博览会"甘薯大王" · 英德市连江口镇三井村委产业发展第一书记 · 广东省农村乡土专家', en: '"Sweet Potato King" at the 6th China Sweet Potato Expo · First Secretary of Sanjing Village · Rural Expert of Guangdong' },
+                'founder2_name': { zh: '凌燕 · 联合创始人', en: 'Ling Yan · Co-founder' },
+                'founder2_desc': { zh: '广东外语外贸大学 · 广东省农村乡土专家 · 农业部农民教育培训专家讲师 · 广东省电子商务师', en: 'Guangdong University of Foreign Studies · Rural Expert · Ministry of Agriculture Trainer · E-commerce Specialist' },
+                'founder3_name': { zh: '张邦健 · 联合创始人', en: 'Zhang Bangjian · Co-founder' },
+                'founder3_desc': { zh: '广东省创业导师 · 数字农业经营管理高级工程师 · 国家一级电子商务高级技师', en: 'Guangdong Entrepreneurship Mentor · Senior Digital Agriculture Engineer · National E-commerce Senior Technician' },
+                'founder4_name': { zh: '赵丹霞 · 联合创始人', en: 'Zhao Danxia · Co-founder' },
+                'founder4_desc': { zh: '9年电商从业经验 · 10年资深财务经验', en: '9 Years E-commerce Experience · 10 Years Senior Finance Experience' },
+                'honor_title': { zh: '荣誉 & 专家顾问', en: 'Honors & Expert Advisors' },
+                'honor1': { zh: '🏆 抖音18个月霸榜销量冠军', en: '🏆 Douyin #1 for 18 Months' },
+                'honor2': { zh: '📦 2024农村直播电商优秀案例', en: '📦 2024 Rural E-commerce Excellent Case' },
+                'honor3': { zh: '🌟 广东省农村电商杰出贡献奖', en: '🌟 Guangdong Rural E-commerce Outstanding Contribution' },
+                'honor4': { zh: '🏅 中国甘薯大王', en: '🏅 China Sweet Potato King' },
+                'honor5': { zh: '🏛️ 英德市重点农业龙头企业', en: '🏛️ Yingde Key Agricultural Leading Enterprise' },
+                'expert1_name': { zh: '王庆美 博士', en: 'Dr. Wang Qingmei' },
+                'expert1_desc': { zh: '种植技术专家', en: 'Planting Technology Expert' },
+                'expert1_sub': { zh: '山东省农科院甘薯团队学术带头人', en: 'Academic Leader, Shandong Sweet Potato Team' },
+                'expert2_name': { zh: '边小锋 博士', en: 'Dr. Bian Xiaofeng' },
+                'expert2_desc': { zh: '加工技术专家', en: 'Processing Technology Expert' },
+                'expert2_sub': { zh: '江苏省农科院粮食作物研究所副所长', en: 'Deputy Director, Jiangsu Food Crops Institute' },
+                'influencer_text': { zh: '🧑‍🤝‍🧑 全国合作网红达人 <strong style="color:#6b3f2b;">超3000人</strong>', en: '🧑‍🤝‍🧑 Nationwide Influencer Partners <strong style="color:#6b3f2b;">3000+</strong>' },
+                'influencer_sub': { zh: '视频号、抖音、公众号全渠道覆盖', en: 'Full Coverage: WeChat, Douyin, Official Accounts' },
+                'cert_title': { zh: '荣誉奖杯 & 资质认证', en: 'Awards & Certifications' },
+                'cert1': { zh: '甘薯大王', en: 'Sweet Potato King' },
+                'cert2': { zh: '英德市重点农业龙头企业', en: 'Yingde Key Agricultural Enterprise' },
+                'cert3': { zh: '第七届广东"农电奖"', en: '7th Guangdong "Agri-E-commerce Award"' },
+                'cert3_sub': { zh: '先锋企业奖', en: 'Pioneer Enterprise Award' },
+                'cert4': { zh: '2024英德市"英州杯"', en: '2024 Yingde "Yingzhou Cup"' },
+                'cert4_sub': { zh: '创新创业大赛金奖', en: 'Gold Award, Innovation Competition' },
+                'cert5': { zh: '生产许可证', en: 'Production License' },
+                'cert5_sub': { zh: '薯类和膨化食品', en: 'Tuber & Puffed Foods' },
+                'cert6': { zh: '出口资质', en: 'Export License' },
+                'cert7': { zh: '食品营养成分检测', en: 'Nutrition Analysis' },
+                'cert8': { zh: '添加剂 & 农残检测', en: 'Additives & Pesticide Testing' },
+                'social_title': { zh: '社会效益 · 乡村振兴', en: 'Social Impact · Rural Revitalization' },
+                'social1_num': { zh: '6000+', en: '6000+' },
+                'social1_label': { zh: '带动红薯种植人数', en: 'Farmers Engaged' },
+                'social2_num': { zh: '1500+', en: '1500+' },
+                'social2_label': { zh: '解决就业人数', en: 'Jobs Created' },
+                'social3_num': { zh: '3000万+', en: '30M+' },
+                'social3_label': { zh: '带动村民增收', en: 'Villager Income Increase' },
+                'social_tag1': { zh: '🏘️ 解决12条村人口就业', en: '🏘️ Employment for 12 Villages' },
+                'social_tag2': { zh: '🌾 盘活1200多亩闲置地', en: '🌾 Revitalized 1200+ mu Idle Land' },
+                'social_tag3': { zh: '🏭 全国最大无添加生产线', en: '🏭 Largest Additive-free Production Line' },
+                'quote_text': { zh: '"红心似火藏质朴，薯香满溢润人间"', en: '"Red heart like fire, sweet potato aroma fills the world"' },
+                'quote_source': { zh: '—— 南方日报 · 清远日报 专题报道', en: '—— Nanfang Daily · Qingyuan Daily' },
+                'badge1': { zh: '🏭 年处理鲜薯 2.4万吨', en: '🏭 24,000 tons/year Fresh Potato' },
+                'badge2': { zh: '📦 日制作番薯干 8万斤', en: '📦 80,000 jin/day Dried Potato' },
+                'badge3': { zh: '🌾 加工厂占地 38亩', en: '🌾 38 mu Factory Area' },
+                'footer_tag': { zh: '🌱 种植 · 加工 · 销售 三产融合全产业链', en: '🌱 Planting · Processing · Sales Full Industry Chain' }
+            };
+
+            function updateLabel(lang) {
+                var langLabel = document.getElementById('langLabel');
+                if (langLabel) {
+                    langLabel.textContent = lang === 'zh' ? '中文' : 'English';
+                }
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('siteLang', lang);
+                updateLabel(lang);
+                document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                    var key = el.getAttribute('data-i18n');
+                    if (translations[key] && translations[key][lang] !== undefined) {
+                        el.innerHTML = translations[key][lang];
+                    }
+                });
+            }
+
+            applyLanguage(currentLang);
+
+            var langSwitch = document.getElementById('langSwitch');
+            if (langSwitch) {
+                langSwitch.addEventListener('click', function() {
+                    var newLang = currentLang === 'zh' ? 'en' : 'zh';
+                    applyLanguage(newLang);
+                });
+            }
+
+            window.applyLanguage = applyLanguage;
+            window.translations = translations;
+            window.currentLang = currentLang;
+        });
+    </script>
+</body>
+</html>

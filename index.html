@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英德红薯 · 首页</title>
+    <!-- 引入 Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+
+        .home-content {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0 50px;
+            flex-wrap: wrap;
+        }
+        .sidebar {
+            flex: 0 0 200px;
+            background: #f5e8da;
+            border-radius: 24px;
+            padding: 24px 16px;
+            height: fit-content;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .sidebar h3 {
+            font-size: 18px;
+            color: #4d2e1e;
+            border-bottom: 2px dashed #ccaa8a;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #4d2e1e;
+            font-weight: 500;
+            font-size: 16px;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 40px;
+            background: #fcf3ea;
+            transition: 0.15s;
+        }
+        .sidebar ul li a:hover {
+            background: #dbbca3;
+            color: #2d1a0e;
+        }
+        .right-area {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* ===== 轮播图 + 右侧图片 左右布局 ===== */
+        .banner-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 28px;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+        .banner-left {
+            flex: 0 0 55%;
+            min-width: 280px;
+            max-width: 65%;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            background: #dcc4b4;
+            position: relative;
+        }
+        .mySwiper {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-wrapper {
+            display: flex !important;
+            height: 100% !important;
+        }
+        .swiper-slide {
+            flex-shrink: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #dcc4b4;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .swiper-button-prev, .swiper-button-next {
+            color: #fff;
+            background: rgba(0,0,0,0.25);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .swiper-button-prev:hover, .swiper-button-next:hover {
+            background: rgba(0,0,0,0.45);
+        }
+        .swiper-button-prev::after, .swiper-button-next::after {
+            font-size: 16px;
+        }
+        .swiper-pagination-bullet-active {
+            background: #ff6700;
+        }
+        .swiper-pagination-bullet {
+            background: #f5e3d4;
+            opacity: 0.8;
+        }
+
+        /* 右侧固定图片 */
+        .banner-right {
+            flex: 0 0 40%;
+            min-width: 180px;
+            max-width: 42%;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            background: #dcc4b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            position: relative;
+        }
+        .banner-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .banner-right .placeholder-text {
+            display: none;
+            font-size: 18px;
+            color: #5a3826;
+            background: rgba(255, 242, 232, 0.7);
+            padding: 12px 24px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .banner-right.no-img {
+            background: #dcc4b4;
+            background-image: radial-gradient(circle at 30% 30%, #c9b3a0 1px, transparent 1px);
+            background-size: 30px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .banner-right.no-img img {
+            display: none;
+        }
+        .banner-right.no-img .placeholder-text {
+            display: block;
+        }
+
+        /* ===== 企业成果展示区 ===== */
+        .achievement-section {
+            margin-bottom: 30px;
+        }
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        .achievement-card {
+            background: #fffcf7;
+            border-radius: 24px;
+            padding: 18px 16px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #efddd0;
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+        }
+        .achievement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+        .achievement-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+        .achievement-title {
+            font-weight: 700;
+            color: #4d2e1e;
+            font-size: 16px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .achievement-desc {
+            font-size: 14px;
+            color: #5a3826;
+            line-height: 1.6;
+        }
+        .achievement-desc strong {
+            color: #8b4a2a;
+            font-size: 18px;
+        }
+        .achievement-card .highlight {
+            background: #f5e8da;
+            padding: 2px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            color: #6b3f2b;
+        }
+        .achievement-card .sub-list {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #5a3826;
+            line-height: 1.7;
+        }
+        .achievement-card .sub-list span {
+            display: block;
+            padding-left: 4px;
+        }
+
+        /* ===== 卡片区 ===== */
+        .card-wrapper {
+            display: flex;
+            gap: 24px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+        .card-image-slot {
+            flex: 0 0 240px;
+            min-width: 160px;
+            max-width: 300px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #dcc4b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #dbbca3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        .card-image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 0;
+        }
+        .card-image-slot .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #5a3826;
+            font-weight: 500;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            background: #efe2d6;
+            background-image: radial-gradient(circle at 20px 20px, #dcc4b4 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .card-image-slot .placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+        .card-image-slot .placeholder-text {
+            font-size: 15px;
+            background: rgba(255, 242, 232, 0.8);
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+        .card {
+            flex: 1 1 58%;
+            background: #fffcf7;
+            border-radius: 28px;
+            padding: 24px 24px 28px;
+            border: 1px solid #efddd0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            min-width: 300px;
+        }
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3d2416;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-table th {
+            text-align: left;
+            font-weight: 600;
+            color: #5a3826;
+            padding: 10px 10px 10px 0;
+            width: 100px;
+            font-size: 15px;
+            border-bottom: 1px dashed #e4cebc;
+        }
+        .info-table td {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e4cebc;
+            color: #2f1d12;
+            font-size: 15px;
+        }
+        .info-table tr:last-child th,
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: #f0ddd0;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: #3d2416;
+            font-weight: 500;
+        }
+        .phone {
+            font-weight: 600;
+            color: #7b4d30;
+        }
+
+        @media (max-width: 900px) {
+            .achievement-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .banner-left {
+                flex: 1 1 100%;
+                max-width: 100%;
+                min-height: 220px;
+            }
+            .banner-right {
+                flex: 1 1 100%;
+                max-width: 100%;
+                min-height: 160px;
+            }
+        }
+        @media (max-width: 700px) {
+            .card-wrapper {
+                flex-direction: column;
+            }
+            .card-image-slot {
+                flex: 1 1 auto;
+                max-width: 100%;
+                min-height: 200px;
+                height: 240px;
+            }
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="#">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" class="active" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" data-i18n="nav_company">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-content wrapper">
+        <div class="sidebar">
+            <h3 data-i18n="sidebar_title">首页目录</h3>
+            <ul>
+                <li><a href="#" data-i18n="sidebar_img">产品图片</a></li>
+                <li><a href="#" data-i18n="sidebar_honor">企业成果</a></li>
+                <li><a href="#" data-i18n="sidebar_card">红薯名片</a></li>
+                <li><a href="#" data-i18n="sidebar_video">视频推荐</a></li>
+            </ul>
+        </div>
+
+        <div class="right-area">
+
+            <!-- ===== 轮播图 + 右侧图片 左右布局 ===== -->
+            <div class="banner-row">
+                <div class="banner-left">
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="images/banner1.png" alt="banner1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22%3E%3Crect fill=%22%23c9b3a0%22 width=%22800%22 height=%22400%22/%3E%3Ctext x=%22400%22 y=%22210%22 text-anchor=%22middle%22 fill=%22%235a3826%22 font-size=%2224%22%3E🍠 英德红薯%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="images/banner2.png" alt="banner2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22%3E%3Crect fill=%22%23d6c0ae%22 width=%22800%22 height=%22400%22/%3E%3Ctext x=%22400%22 y=%22210%22 text-anchor=%22middle%22 fill=%22%235a3826%22 font-size=%2224%22%3E🌾 生态种植%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="images/banner3.png" alt="banner3" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22%3E%3Crect fill=%22%23b8a08c%22 width=%22800%22 height=%22400%22/%3E%3Ctext x=%22400%22 y=%22210%22 text-anchor=%22middle%22 fill=%22%235a3826%22 font-size=%2224%22%3E🏆 冠军品质%3C/text%3E%3C/svg%3E'">
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+
+                <div class="banner-right" id="rightImage">
+                    <img src="images/person1.jpg" alt="右侧展示图" onerror="this.style.display='none'; document.getElementById('rightImage').classList.add('no-img');">
+                    <span class="placeholder-text">📸 请放置图片</span>
+                </div>
+            </div>
+
+            <!-- ===== 企业成果展示（全部双语） ===== -->
+            <div class="achievement-section">
+                <div class="achievement-grid">
+                    <!-- 卡片1 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏢</div>
+                        <div class="achievement-title" data-i18n="a1_title">薯香基地 · 广东薯香农业</div>
+                        <div class="achievement-desc">
+                            <span data-i18n="a1_desc1"><strong>红薯种植、加工、销售</strong> 三产融合全产业链发展</span>
+                            <div class="sub-list" style="margin-top:8px;">
+                                <span data-i18n="a1_sub1">🌱 自种、联种、订单番薯基地 <strong>2.1万亩</strong></span>
+                                <span data-i18n="a1_sub2">🏪 实体经销网点 <strong>1.4万家</strong></span>
+                                <span data-i18n="a1_sub3">💰 累计销售总额 <strong>超1.8亿元</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片2 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📱</div>
+                        <div class="achievement-title" data-i18n="a2_title">电商冠军 · 产能领跑</div>
+                        <div class="achievement-desc">
+                            <span class="highlight" data-i18n="a2_highlight">抖音18个月霸榜销量冠军</span>
+                            <div style="margin-top:6px;">
+                                <span data-i18n="a2_sub1">🏆 商务部评为 <strong>2024农村直播电商优秀案例</strong></span>
+                                <span style="display:block;margin-top:4px;" data-i18n="a2_sub2">⚡ 番薯加工高峰订单产能 <strong>200吨/日</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片3 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-title" data-i18n="a3_title">荣誉满载 · 乡村振兴</div>
+                        <div class="achievement-desc">
+                            <span data-i18n="a3_sub1">🏅 广东省农村电商杰出贡献奖 · 先锋企业奖</span>
+                            <span style="display:block;margin-top:4px;" data-i18n="a3_sub2">🏅 第六届中国甘薯产业博览会 <strong>中国甘薯大王</strong></span>
+                            <span style="display:block;margin-top:4px;" data-i18n="a3_sub3">🏅 英德市 <strong>重点农业龙头企业</strong></span>
+                            <div style="margin-top:8px;background:#f5e8da;padding:6px 12px;border-radius:12px;" data-i18n="a3_sub4">
+                                👨‍🌾 带动超 <strong>3000</strong> 农户就业 · 集体增收超 <strong>600</strong> 万元
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片区域 -->
+            <div class="card-wrapper">
+                <div class="card-image-slot" id="imageSlot">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">🖼️</div>
+                        <div class="placeholder-text" data-i18n="placeholder_text">插入产品图片</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span data-i18n="card_title">🍠 红薯名片</span>
+                    </div>
+                    <table class="info-table">
+                        <tbody>
+                            <tr>
+                                <th data-i18n="card_name">产品名称</th>
+                                <td data-i18n="card_name_val">英德红薯干</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="card_origin">产地</th>
+                                <td data-i18n="card_origin_val">广东英德</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="card_feature">产品特点</th>
+                                <td>
+                                    <div class="tag-group">
+                                        <span class="tag" data-i18n="card_tag1">0添加蔗糖</span>
+                                        <span class="tag" data-i18n="card_tag2">自然晾晒</span>
+                                        <span class="tag" data-i18n="card_tag3">Q弹有嚼劲</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="card_taste">口感描述</th>
+                                <td data-i18n="card_taste_val">外韧内软，红薯原香</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="card_scene">食用场景</th>
+                                <td data-i18n="card_scene_val">追剧小食 · 办公室茶点 · 送礼</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="card_contact">联系方式</th>
+                                <td data-i18n="card_contact_val"><span class="phone">抖音：薯香基地旗舰店/微信视频号：薯香基地食品</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        window.addEventListener('load', function(){
+            const mySwiper = new Swiper('.mySwiper', {
+                loop: true,
+                autoplay: { delay: 2500, disableOnInteraction: false },
+                speed: 1000,
+                pagination: { el: '.swiper-pagination', clickable: true },
+                navigation: { prevEl: '.swiper-button-prev', nextEl: '.swiper-button-next' }
+            });
+        });
+    </script>
+
+    <!-- 多语言 -->
+    <script>
+        let currentLang = localStorage.getItem('siteLang') || 'zh';
+        const translations = {
+            // ===== 导航 =====
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_company': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+
+            // ===== 侧边栏 =====
+            'sidebar_title': { zh: '首页目录', en: 'Contents' },
+            'sidebar_img': { zh: '产品图片', en: 'Product Images' },
+            'sidebar_honor': { zh: '企业成果', en: 'Achievements' },
+            'sidebar_card': { zh: '红薯名片', en: 'Business Card' },
+            'sidebar_video': { zh: '视频推荐', en: 'Video Recommendation' },
+            'placeholder_text': { zh: '插入产品图片', en: 'Insert Product Image' },
+
+            // ===== 企业成果卡片1 =====
+            'a1_title': { zh: '薯香基地 · 广东薯香农业', en: 'Shuxiang Base · Guangdong Shuxiang Agriculture' },
+            'a1_desc1': { zh: '<strong>红薯种植、加工、销售</strong> 三产融合全产业链发展', en: '<strong>Sweet Potato Planting, Processing, Sales</strong> Full Industry Chain' },
+            'a1_sub1': { zh: '🌱 自种、联种、订单番薯基地 <strong>2.1万亩</strong>', en: '🌱 Self-planted, Joint, Contract Bases <strong>21,000 mu</strong>' },
+            'a1_sub2': { zh: '🏪 实体经销网点 <strong>1.4万家</strong>', en: '🏪 Physical Outlets <strong>14,000</strong>' },
+            'a1_sub3': { zh: '💰 累计销售总额 <strong>超1.8亿元</strong>', en: '💰 Total Sales <strong>180M+</strong>' },
+
+            // ===== 企业成果卡片2 =====
+            'a2_title': { zh: '电商冠军 · 产能领跑', en: 'E-commerce Champion · Production Leader' },
+            'a2_highlight': { zh: '抖音18个月霸榜销量冠军', en: 'Douyin #1 for 18 Months' },
+            'a2_sub1': { zh: '🏆 商务部评为 <strong>2024农村直播电商优秀案例</strong>', en: '🏆 Ministry of Commerce <strong>2024 Rural E-commerce Excellent Case</strong>' },
+            'a2_sub2': { zh: '⚡ 番薯加工高峰订单产能 <strong>200吨/日</strong>', en: '⚡ Peak Processing Capacity <strong>200 tons/day</strong>' },
+
+            // ===== 企业成果卡片3 =====
+            'a3_title': { zh: '荣誉满载 · 乡村振兴', en: 'Honors · Rural Revitalization' },
+            'a3_sub1': { zh: '🏅 广东省农村电商杰出贡献奖 · 先锋企业奖', en: '🏅 Guangdong Rural E-commerce Outstanding Contribution · Pioneer Award' },
+            'a3_sub2': { zh: '🏅 第六届中国甘薯产业博览会 <strong>中国甘薯大王</strong>', en: '🏅 6th China Sweet Potato Expo <strong>China Sweet Potato King</strong>' },
+            'a3_sub3': { zh: '🏅 英德市 <strong>重点农业龙头企业</strong>', en: '🏅 Yingde <strong>Key Agricultural Leading Enterprise</strong>' },
+            'a3_sub4': { zh: '👨‍🌾 带动超 <strong>3000</strong> 农户就业 · 集体增收超 <strong>600</strong> 万元', en: '👨‍🌾 Driving <strong>3000+</strong> Farmers · Collective Income <strong>6M+</strong>' },
+
+            // ===== 红薯名片 =====
+            'card_title': { zh: '🍠 红薯名片', en: '🍠 Sweet Potato Card' },
+            'card_name': { zh: '产品名称', en: 'Product Name' },
+            'card_name_val': { zh: '英德红薯干', en: 'Yingde Dried Sweet Potato' },
+            'card_origin': { zh: '产地', en: 'Origin' },
+            'card_origin_val': { zh: '广东英德', en: 'Yingde, Guangdong' },
+            'card_feature': { zh: '产品特点', en: 'Features' },
+            'card_tag1': { zh: '0添加蔗糖', en: '0 Added Sugar' },
+            'card_tag2': { zh: '自然晾晒', en: 'Natural Drying' },
+            'card_tag3': { zh: 'Q弹有嚼劲', en: 'Chewy & Elastic' },
+            'card_taste': { zh: '口感描述', en: 'Taste Description' },
+            'card_taste_val': { zh: '外韧内软，红薯原香', en: 'Tough outside, soft inside, natural aroma' },
+            'card_scene': { zh: '食用场景', en: 'Scenarios' },
+            'card_scene_val': { zh: '追剧小食 · 办公室茶点 · 送礼', en: 'Snack · Office Tea · Gift' },
+            'card_contact': { zh: '联系方式', en: 'Contact' },
+            'card_contact_val': { zh:'抖音：薯香基地旗舰店/微信视频号：薯香基地食品',en:'Douyin:Shuxiang Base Flagship Store/WeChat Video Shop:Shuxiang Base Food'}
+            
+
+
+
+        };
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            let lab = document.getElementById('langLabel');
+            if(lab) lab.innerText = lang==='zh'?'中文':'English';
+            document.querySelectorAll('[data-i18n]').forEach(el=>{
+                let key = el.dataset.i18n;
+                if(translations[key]) el.innerHTML = translations[key][lang];
+            });
+        }
+
+        function toggleLanguage(){
+            applyLanguage(currentLang==='zh'?'en':'zh');
+        }
+
+        document.addEventListener('DOMContentLoaded',()=>applyLanguage(currentLang));
+        window.toggleLanguage = toggleLanguage;
+    </script>
+
+    <script>
+        (function(){
+            const slot = document.getElementById('imageSlot');
+            slot.innerHTML = '<img src="images/person.jpg" alt="英德红薯产品图" onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<div class=\\\'placeholder\\\'><div class=\\\'placeholder-icon\\\'>🖼️</div><div class=\\\'placeholder-text\\\' data-i18n=\\\'placeholder_text\\\'>图片加载失败</div></div>\'">';
+        })();
+    </script>
+</body>
+</html>

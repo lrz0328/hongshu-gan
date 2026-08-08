@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>英德红薯 · 联系我们</title>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== 全局重置 & 导航 (完全复刻 index.html) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 头部导航 ===== */
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+
+        /* ===== 联系我们页面专属样式 ===== */
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: 30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+        .page-title h2 {
+            font-size: 34px;
+            color: #5a3e2b;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+        .page-title p {
+            color: #8b6b4f;
+            font-size: 16px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== 购买渠道板块 ===== */
+        .shop-section {
+            background: #fffbf7;
+            border-radius: 28px;
+            padding: 30px 34px;
+            border: 1px solid #f0dcc8;
+            box-shadow: 0 6px 18px rgba(90, 50, 20, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .shop-section .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0e6d8;
+            padding-bottom: 12px;
+        }
+
+        .shop-section .section-header i {
+            font-size: 28px;
+            color: #8b623f;
+            background: #f5ede4;
+            padding: 8px;
+            border-radius: 14px;
+        }
+
+        .shop-section .section-header h2 {
+            font-size: 24px;
+            color: #3d2819;
+            font-weight: 700;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* ===== 店铺卡片 - 左图右文字（图片完整显示） ===== */
+        .shop-card {
+            border-radius: 20px;
+            text-decoration: none;
+            color: #3d2819;
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #ede6dc;
+            background: #f8f4ec;
+            min-height: 160px;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(109, 76, 43, 0.10);
+            border-color: #b48b64;
+        }
+
+        /* ===== 左侧图片（等比例完整显示） ===== */
+        .shop-card .img-wrap {
+            flex: 0 0 45%;
+            background: #e9ddd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .shop-card .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+            background: #f5ede4;
+        }
+
+        /* ===== 右侧文字 ===== */
+        .shop-card .info {
+            flex: 1;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .shop-card .info .shop-icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .shop-card .info h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #3d2b1a;
+            margin-bottom: 2px;
+        }
+
+        .shop-card .info p {
+            font-size: 0.85rem;
+            color: #7a684f;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .shop-card .info .shop-badge {
+            display: inline-block;
+            padding: 4px 20px;
+            color: #fff;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: 0.2s;
+            text-align: center;
+            align-self: flex-start;
+        }
+
+        .shop-card .info .shop-badge.douyin {
+            background: #000000;
+        }
+
+        .shop-card .info .shop-badge.wechat {
+            background: #07c160;
+        }
+
+        .shop-card:hover .info .shop-badge {
+            transform: scale(1.04);
+        }
+
+        /* ===== 视频推送板块（左右滑动） ===== */
+        .video-section {
+            background: #fffbf7;
+            border-radius: 28px;
+            padding: 30px 34px;
+            border: 1px solid #f0dcc8;
+            box-shadow: 0 6px 18px rgba(90, 50, 20, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .video-section .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0e6d8;
+            padding-bottom: 12px;
+        }
+
+        .video-section .section-header i {
+            font-size: 28px;
+            color: #8b623f;
+            background: #f5ede4;
+            padding: 8px;
+            border-radius: 14px;
+        }
+
+        .video-section .section-header h2 {
+            font-size: 24px;
+            color: #3d2819;
+            font-weight: 700;
+        }
+
+        .video-section .section-header .badge {
+            margin-left: auto;
+            background: #d9b382;
+            color: #2d1c0e;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 16px;
+            border-radius: 30px;
+        }
+
+        /* ===== Swiper 视频轮播 ===== */
+        .video-swiper-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .video-swiper {
+            width: 100%;
+            padding: 8px 0;
+        }
+
+        .video-slide {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f0e8dd;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #000;
+            border-radius: 16px;
+            /* 移除 controls，使用自定义控制 */
+        }
+
+        .video-slide .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.25);
+            transition: background 0.3s, opacity 0.3s;
+            cursor: pointer;
+            border-radius: 16px;
+            z-index: 2;
+        }
+
+        .video-slide .play-overlay:hover {
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        .video-slide .play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-slide .play-overlay .play-btn {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #3d2819;
+            transition: transform 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-slide .play-overlay:hover .play-btn {
+            transform: scale(1.1);
+        }
+
+        /* 自定义视频控制条（简化版） */
+        .video-controls {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.3s;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+        }
+        .video-slide:hover .video-controls {
+            opacity: 1;
+        }
+        .video-controls .ctrl-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-controls .ctrl-btn:hover {
+            opacity: 0.8;
+        }
+        .video-controls .progress-bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+        .video-controls .progress-bar .progress-fill {
+            height: 100%;
+            background: #d9a066;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        .video-controls .time-display {
+            color: #fff;
+            font-size: 11px;
+            min-width: 50px;
+            text-align: center;
+            font-family: monospace;
+            opacity: 0.8;
+        }
+
+        /* Swiper 导航按钮 */
+        .video-swiper-wrapper .swiper-button-next,
+        .video-swiper-wrapper .swiper-button-prev {
+            color: #fff;
+            background: rgba(0, 0, 0, 0.4);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            z-index: 10;
+        }
+
+        .video-swiper-wrapper .swiper-button-next:hover,
+        .video-swiper-wrapper .swiper-button-prev:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .video-swiper-wrapper .swiper-button-next::after,
+        .video-swiper-wrapper .swiper-button-prev::after {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .video-swiper-wrapper .swiper-pagination-bullet {
+            background: #6b3f2b;
+            opacity: 0.5;
+        }
+
+        .video-swiper-wrapper .swiper-pagination-bullet-active {
+            background: #d9a066;
+            opacity: 1;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer-note {
+            text-align: center;
+            color: #8b6b4f;
+            font-size: 15px;
+            letter-spacing: 1px;
+            padding: 20px 0 10px;
+            border-top: 1px solid #e6dccc;
+            margin-top: 10px;
+        }
+        .footer-note i {
+            margin: 0 6px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .shop-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .shop-card .img-wrap {
+                flex: 0 0 40%;
+            }
+            .shop-card .info {
+                padding: 14px 16px;
+            }
+            .shop-card .info h4 {
+                font-size: 1rem;
+            }
+            .shop-card .info p {
+                font-size: 0.78rem;
+            }
+            .shop-section {
+                padding: 22px 20px;
+            }
+            .video-section {
+                padding: 22px 20px;
+            }
+            .shop-section .section-header h2,
+            .video-section .section-header h2 {
+                font-size: 19px;
+            }
+            .video-swiper-wrapper .swiper-button-next,
+            .video-swiper-wrapper .swiper-button-prev {
+                width: 32px;
+                height: 32px;
+            }
+            .video-swiper-wrapper .swiper-button-next::after,
+            .video-swiper-wrapper .swiper-button-prev::after {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            .shop-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .shop-card .img-wrap {
+                flex: 0 0 auto;
+                width: 100%;
+                height: 160px;
+                padding: 6px;
+            }
+            .shop-card .info {
+                padding: 14px 16px 18px;
+                text-align: center;
+            }
+            .shop-card .info .shop-badge {
+                align-self: center;
+            }
+            .page-title h2 {
+                font-size: 24px;
+            }
+            .shop-section {
+                padding: 16px 14px;
+            }
+            .video-section {
+                padding: 16px 14px;
+            }
+            .shop-section .section-header h2,
+            .video-section .section-header h2 {
+                font-size: 17px;
+            }
+            .video-slide .play-overlay .play-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+            .video-swiper-wrapper .swiper-button-next,
+            .video-swiper-wrapper .swiper-button-prev {
+                display: none;
+            }
+            .video-controls {
+                padding: 4px 10px;
+                gap: 6px;
+            }
+            .video-controls .ctrl-btn {
+                font-size: 12px;
+            }
+            .video-controls .time-display {
+                font-size: 9px;
+                min-width: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 头部导航 (完全复刻 index.html) ========== -->
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="./index.html">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" data-i18n="nav_company">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" class="active" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 联系我们主体 ========== -->
+    <div class="contact-wrapper">
+
+        <div class="page-title">
+            <h2 data-i18n="contact_title">📞 联系我们 · 薯香传情</h2>
+            <p data-i18n="contact_sub">您身边的英德红薯专家 · 期待与您合作</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 购买渠道板块（左图右文字，图片完整显示） -->
+        <!-- ============================================================ -->
+        <div class="shop-section">
+            <div class="section-header">
+                <i class="fas fa-shopping-cart"></i>
+                <h2><span data-i18n="shop_title">官方购买渠道</span></h2>
+            </div>
+            <div class="shop-grid">
+                <!-- 抖音小店 -->
+                <a href="https://www.douyin.com/user/MS4wLjABAAAACwI5X4-0nCzUS_1-UnkEYoiOexiPqFVdr58sSRrCAeI?from_tab_name=live" target="_blank" class="shop-card">
+                    <div class="img-wrap">
+                        <img src="images/douyin-shop.jpg" alt="抖音小店" onerror="this.parentElement.innerHTML='<div style=width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;color:#8b6b4f;background:#f3ebe2;border-radius:12px;>🎵</div>'">
+                    </div>
+                    <div class="info">
+                        <span class="shop-icon">🎵</span>
+                        <h4 data-i18n="shop_douyin">抖音小店</h4>
+                        <p data-i18n="shop_douyin_desc">关注「薯香基地旗舰店」· 直播间下单</p>
+                        <span class="shop-badge douyin" data-i18n="shop_buy_now">🛒 立即购买</span>
+                    </div>
+                </a>
+
+                <!-- 微信视频号小店 -->
+                <a href="https://weixin.qq.com/sph/AwqEQbALS4" target="_blank" class="shop-card">
+                    <div class="img-wrap">
+                        <img src="images/wechat-shop.jpg" alt="微信视频号小店" onerror="this.parentElement.innerHTML='<div style=width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;color:#8b6b4f;background:#f3ebe2;border-radius:12px;>💬</div>'">
+                    </div>
+                    <div class="info">
+                        <span class="shop-icon">💬</span>
+                        <h4 data-i18n="shop_wechat">微信视频号小店</h4>
+                        <p data-i18n="shop_wechat_desc">关注「薯香基地食品」视频号 · 橱窗下单</p>
+                        <span class="shop-badge wechat" data-i18n="shop_buy_now">🛒 立即购买</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 视频推送板块（左右滑动查看直播回放） -->
+        <!-- ============================================================ -->
+        <div class="video-section">
+            <div class="section-header">
+                <i class="fas fa-video"></i>
+                <h2><span data-i18n="video_title">📹 直播回放 · 精彩回顾</span></h2>
+                <span class="badge" data-i18n="video_badge">👆 左右滑动</span>
+            </div>
+
+            <div class="video-swiper-wrapper">
+                <div class="swiper video-swiper" id="videoSwiper">
+                    <div class="swiper-wrapper" id="videoSwiperWrapper">
+                        <!-- ===== 视频幻灯片1（B站外链） ===== -->
+                        <div class="swiper-slide video-slide">
+                            <a href="https://www.bilibili.com/video/BV1WQu86nEBs" target="_blank" style="display:block;width:100%;height:100%;text-decoration:none;position:relative;">
+                                <img src="images/replay1_cover.jpg" alt="产品介绍1" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;">
+                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#3d2819;box-shadow:0 4px 20px rgba(0,0,0,0.3);">▶</div>
+                                <div style="position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:3px 12px;border-radius:14px;">B站观看</div>
+                            </a>
+                        </div>
+
+                        <!-- ===== 视频幻灯片2（B站外链） ===== -->
+                        <div class="swiper-slide video-slide">
+                            <a href="https://www.bilibili.com/video/BV1yQu86HEf6" target="_blank" style="display:block;width:100%;height:100%;text-decoration:none;position:relative;">
+                                <img src="images/replay2_cover.jpg" alt="产品介绍2" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;">
+                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#3d2819;box-shadow:0 4px 20px rgba(0,0,0,0.3);">▶</div>
+                                <div style="position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:3px 12px;border-radius:14px;">B站观看</div>
+                            </a>
+                        </div>
+
+                        <!-- ===== 视频幻灯片3（B站外链） ===== -->
+                        <div class="swiper-slide video-slide">
+                            <a href="https://www.bilibili.com/video/BV1KSu869E7c" target="_blank" style="display:block;width:100%;height:100%;text-decoration:none;position:relative;">
+                                <img src="images/replay3_cover.jpg" alt="产品介绍3" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;">
+                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#3d2819;box-shadow:0 4px 20px rgba(0,0,0,0.3);">▶</div>
+                                <div style="position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:3px 12px;border-radius:14px;">B站观看</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 导航按钮 -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:14px; color:#8b6b4f; font-size:0.85rem; opacity:0.7;">
+                <i class="fas fa-info-circle"></i>
+                <span data-i18n="video_hint">💡 点击视频封面跳转B站观看 · 左右滑动查看更多精彩回放</span>
+            </div>
+        </div>
+
+        <!-- ===== 页脚 ===== -->
+        <div class="footer-note">
+            <i class="fas fa-map-marker-alt"></i>
+            <span data-i18n="footer_place">英德 · 北江之畔</span>
+            <i class="fas fa-circle" style="font-size: 4px; opacity: 0.4; vertical-align: middle; margin:0 8px;"></i>
+            <span data-i18n="footer_slogan1">好山好水育好薯</span>
+            <i class="fas fa-circle" style="font-size: 4px; opacity: 0.4; vertical-align: middle; margin:0 8px;"></i>
+            <span data-i18n="footer_slogan2">乡村振兴 · 薯香万家</span>
+        </div>
+
+    </div>
+
+    <!-- ===== Swiper JS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- ============================================================ -->
+    <!-- 双语切换系统 + Swiper 初始化 -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        // 完整双语切换系统 - communicate.html
+        // ============================================================
+
+        var currentLang = localStorage.getItem('siteLang') || 'zh';
+
+        var translations = {
+            // ===== 导航 =====
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_company': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+
+            // ===== communicate.html =====
+            'contact_title': { zh: '📞 联系我们 · 薯香传情', en: '📞 Contact Us · Sweet Potato Love' },
+            'contact_sub': { zh: '您身边的英德红薯专家 · 期待与您合作', en: 'Your Yingde Sweet Potato Expert · Looking Forward to Cooperating' },
+
+            'shop_title': { zh: '官方购买渠道', en: 'Official Purchase Channels' },
+            'shop_douyin': { zh: '抖音小店', en: 'Douyin Shop' },
+            'shop_douyin_desc': { zh: '关注「薯香基地旗舰店」· 直播间下单', en: 'Follow "Shuxiang Base Flagship Store" · Order in live stream' },
+            'shop_wechat': { zh: '微信视频号小店', en: 'WeChat Video Shop' },
+            'shop_wechat_desc': { zh: '关注「薯香基地食品」视频号 · 橱窗下单', en: 'Follow "Shuxiang Base Food" video account · Shop in showcase' },
+            'shop_buy_now': { zh: '🛒 立即购买', en: '🛒 Buy Now' },
+
+            'video_title': { zh: '📹 直播回放 · 精彩回顾', en: '📹 Live Replay · Highlights' },
+            'video_badge': { zh: '👆 左右滑动', en: '👆 Swipe' },
+            'video_hint': { zh: '💡 点击视频封面跳转B站观看 · 左右滑动查看更多精彩回放', en: '💡 Click cover to watch on B站 · Swipe for more replays' },
+
+            'footer_place': { zh: '英德 · 北江之畔', en: 'Yingde · Banks of Beijiang' },
+            'footer_slogan1': { zh: '好山好水育好薯', en: 'Good Land, Good Potato' },
+            'footer_slogan2': { zh: '乡村振兴 · 薯香万家', en: 'Rural Revitalization · Sweet Potato Aroma' }
+        };
+
+        // ============================================================
+        // 翻译执行
+        // ============================================================
+        function applyLanguage(lang) {
+            currentLang = lang;
+            window.currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+
+            var langLabel = document.getElementById('langLabel');
+            if (langLabel) langLabel.textContent = lang === 'zh' ? '中文' : 'English';
+
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang] !== undefined) {
+                    el.textContent = translations[key][lang];
+                }
+            });
+
+            document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+        }
+
+        // ============================================================
+        // Swiper 初始化
+        // ============================================================
+        var swiper = null;
+
+        function initSwiper() {
+            if (swiper) {
+                swiper.destroy(true, true);
+            }
+            swiper = new Swiper('.video-swiper', {
+                loop: true,
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: {
+                    el: '.video-swiper .swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.video-swiper .swiper-button-next',
+                    prevEl: '.video-swiper .swiper-button-prev',
+                },
+                breakpoints: {
+                    768: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 24,
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 页面初始化
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            window.translations = translations;
+            window.currentLang = currentLang;
+            applyLanguage(currentLang);
+            initSwiper();
+        });
+
+        // 窗口尺寸变化时重新初始化（防抖）
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                initSwiper();
+            }, 300);
+        });
+
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+        window.translations = translations;
+        window.currentLang = currentLang;
+    </script>
+
+</body>
+</html>

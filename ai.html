@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英德红薯 · 智能体</title>
+    <!-- Swiper CSS (保留但未使用) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* ===== 全局重置 & 导航 (完全复刻 index.html) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 头部导航 ===== */
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+
+        /* ===== 智能体专属样式 ===== */
+        .ai-wrapper {
+            max-width: 1200px;
+            margin: 30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+        .page-title h2 {
+            font-size: 34px;
+            color: #5a3e2b;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+        .page-title p {
+            color: #8b6b4f;
+            font-size: 16px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== 主对话区域：左图 + 右对话 ===== */
+        .chat-main {
+            display: flex;
+            gap: 30px;
+            background: #fefcf5;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            padding: 28px 30px;
+            border: 1px solid #f0e8d8;
+            margin-bottom: 32px;
+            align-items: stretch;
+        }
+
+        /* ===== 左侧人物图片 — 无文字，图片完整展示，边缘虚化 ===== */
+        .chat-avatar {
+            flex: 0 0 200px;
+            min-width: 160px;
+            max-width: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border-radius: 20px;
+            padding: 0;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 图片容器 */
+        .chat-avatar .avatar-wrapper {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            flex-shrink: 0;
+        }
+
+        /* 图片本身：完整显示，不裁剪 */
+        .chat-avatar .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+            background: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== 边缘虚化核心：伪元素叠加径向渐变 ===== */
+        .chat-avatar .avatar-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 2;
+            border-radius: 50%;
+            /* 径向渐变：中心透明 → 边缘渐变为页面背景色（实现边缘虚化融合） */
+            background: radial-gradient(circle at center, transparent 50%, rgba(252, 246, 237, 0.3) 75%, rgba(252, 246, 237, 0.92) 100%);
+            transition: background 0.4s ease;
+        }
+
+        /* 鼠标悬停时虚化减弱 */
+        .chat-avatar .avatar-wrapper:hover::after {
+            background: radial-gradient(circle at center, transparent 65%, rgba(252, 246, 237, 0.15) 85%, rgba(252, 246, 237, 0.5) 100%);
+        }
+
+        /* 右侧对话区域 */
+        .chat-right {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-display {
+            background: #f8f4ec;
+            border-radius: 20px;
+            padding: 20px 24px;
+            min-height: 280px;
+            max-height: 380px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border: 1px solid #e6dccc;
+            scroll-behavior: smooth;
+        }
+
+        .chat-msg {
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 82%;
+            line-height: 1.7;
+            font-size: 0.96rem;
+            word-break: break-word;
+            animation: fadeUp 0.25s ease;
+        }
+
+        .chat-msg.user {
+            align-self: flex-end;
+            background: #d9e9d4;
+            color: #1f3b1a;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #2d3e2a;
+            border: 1px solid #e0d6c4;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .chat-msg .label {
+            font-weight: 600;
+            font-size: 0.72rem;
+            opacity: 0.7;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0.4; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 分类问题区 ===== */
+        .categories-section {
+            margin-top: 8px;
+        }
+
+        .category-block {
+            margin-bottom: 22px;
+        }
+
+        .category-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4d5e45;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2d7c4;
+        }
+        .category-title span {
+            font-size: 1.3rem;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .q-btn {
+            background: #f3efe7;
+            border: 1px solid #e2d7c4;
+            border-radius: 40px;
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            color: #2a3d25;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 450;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .q-btn:hover {
+            background: #e7dfd1;
+            border-color: #b8a78c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(100, 80, 50, 0.08);
+        }
+
+        .q-btn:active {
+            transform: scale(0.97);
+        }
+
+        .q-btn .icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* ===== 其他问题提交区 ===== */
+        .other-question-box {
+            margin-top: 32px;
+            background: #f7f3ea;
+            border-radius: 24px;
+            padding: 22px 28px;
+            border: 1px dashed #bfb09a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 18px;
+        }
+
+        .other-question-box .label-wrap {
+            flex: 1 1 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4b5c41;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .other-input {
+            flex: 2 1 240px;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: 1px solid #d6cabb;
+            background: white;
+            font-size: 0.93rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .other-input:focus {
+            border-color: #8f9e7a;
+            box-shadow: 0 0 0 3px rgba(143, 158, 122, 0.2);
+        }
+
+        .submit-other-btn {
+            background: #5d6f4f;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #4a5d3d;
+            white-space: nowrap;
+        }
+
+        .submit-other-btn:hover {
+            background: #4a5d3d;
+            transform: scale(1.01);
+            box-shadow: 0 6px 12px rgba(70, 80, 50, 0.15);
+        }
+
+        .submit-other-btn:active {
+            transform: scale(0.96);
+        }
+
+        .toast-message {
+            font-size: 0.88rem;
+            color: #3f5a33;
+            background: #e3efda;
+            padding: 6px 18px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer-note {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+            text-align: center;
+            color: #8b6b4f;
+            font-size: 15px;
+            letter-spacing: 1px;
+            border-top: 1px solid #e6dccc;
+        }
+        .footer-note i {
+            margin: 0 6px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .chat-main {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+            .chat-avatar {
+                flex: 0 0 auto;
+                width: 140px;
+                max-width: 140px;
+            }
+            .chat-avatar .avatar-wrapper {
+                aspect-ratio: 1/1;
+            }
+            .chat-display {
+                min-height: 200px;
+                max-height: 300px;
+            }
+            .chat-msg {
+                max-width: 92%;
+            }
+            .question-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            }
+            .other-question-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .submit-other-btn {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .chat-avatar {
+                width: 100px;
+                max-width: 100px;
+            }
+            .question-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .q-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            .q-btn .icon { font-size: 0.95rem; }
+            .page-title h2 { font-size: 26px; }
+            .chat-display { padding: 14px 16px; min-height: 160px; }
+            .chat-msg { font-size: 0.88rem; padding: 10px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 头部导航 (完全复刻 index.html) ========== -->
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="./index.html">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" data-i18n="nav_policy">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" class="active" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 智能体主体 ===== -->
+    <div class="ai-wrapper">
+
+        <div class="page-title">
+            <h2 data-i18n="ai_title">💻 智能小顾问 · 随时为您解答</h2>
+            <p data-i18n="ai_sub">关于英德红薯的一切，点击问题或输入您想了解的</p>
+        </div>
+
+        <!-- ===== 主对话：左图（无文字，图片完整展示，边缘虚化）+ 右对话 ===== -->
+        <div class="chat-main">
+            <!-- 左侧人物图片 — 无文字，图片完整展示，边缘虚化融合 -->
+            <div class="chat-avatar">
+                <div class="avatar-wrapper">
+                    <img src="images/avatar.png" alt="智能顾问" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23dcc4b4%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22160%22 text-anchor=%22middle%22 fill=%225a3826%22 font-size=%2280%22%3E🧑‍🌾%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+
+            <!-- 右侧对话 -->
+            <div class="chat-right">
+                <div class="chat-display" id="chatDisplay">
+                    <div class="chat-msg bot">
+                        <span class="label" data-i18n="ai_label">🧑‍🌾 薯小英</span>
+                        <span data-i18n="ai_welcome">您好！我是英德红薯小顾问「薯小英」🌾<br>点击下方问题，或输入您想了解的内容。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 分类问题区 ===== -->
+        <div class="categories-section">
+
+            <!-- 分类1：口感和健康 -->
+            <div class="category-block">
+                <div class="category-title"><span>🍠</span> <span data-i18n="cat1">口感 · 健康 · 适宜人群</span></div>
+                <div class="question-grid">
+                    <button class="q-btn" data-i18n-key="q1"><span class="icon">👵</span> <span data-i18n="q1_label">老人/小朋友能吃吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q3"><span class="icon">🦷</span> <span data-i18n="q3_label">牙口不好能吃吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q5"><span class="icon">🧒</span> <span data-i18n="q5_label">小朋友粘牙吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q8"><span class="icon">🔧</span> <span data-i18n="q8_label">软硬程度？</span></button>
+                    <button class="q-btn" data-i18n-key="q14"><span class="icon">🏃</span> <span data-i18n="q14_label">减脂期能吃吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q24"><span class="icon">🥗</span> <span data-i18n="q24_label">减脂加餐吃多少？</span></button>
+                    <button class="q-btn" data-i18n-key="q6"><span class="icon">⚖️</span> <span data-i18n="q6_label">控糖人群能吃吗？</span></button>
+                </div>
+            </div>
+
+            <!-- 分类2：甜度与配料 -->
+            <div class="category-block">
+                <div class="category-title"><span>📋</span> <span data-i18n="cat2">甜度 · 配料 · 添加剂</span></div>
+                <div class="question-grid">
+                    <button class="q-btn" data-i18n-key="q2"><span class="icon">🍬</span> <span data-i18n="q2_label">甜度高吗？适合不喜甜？</span></button>
+                    <button class="q-btn" data-i18n-key="q4"><span class="icon">🚫</span> <span data-i18n="q4_label">有无额外加糖？</span></button>
+                    <button class="q-btn" data-i18n-key="q7"><span class="icon">🍠</span> <span data-i18n="q7_label">很甜吗？加糖没？</span></button>
+                    <button class="q-btn" data-i18n-key="q9"><span class="icon">📋</span> <span data-i18n="q9_label">配料只有红薯？</span></button>
+                    <button class="q-btn" data-i18n-key="q19"><span class="icon">✅</span> <span data-i18n="q19_label">配料只有红薯？添加剂？</span></button>
+                    <button class="q-btn" data-i18n-key="q15"><span class="icon">🟣</span> <span data-i18n="q15_label">不爱甜选紫薯还是红薯？</span></button>
+                </div>
+            </div>
+
+            <!-- 分类3：保存与物流 -->
+            <div class="category-block">
+                <div class="category-title"><span>📦</span> <span data-i18n="cat3">保存 · 物流 · 包装</span></div>
+                <div class="question-grid">
+                    <button class="q-btn" data-i18n-key="q10"><span class="icon">📦</span> <span data-i18n="q10_label">开封后能放多久？</span></button>
+                    <button class="q-btn" data-i18n-key="q20"><span class="icon">❄️</span> <span data-i18n="q20_label">开封后需冷藏吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q21"><span class="icon">⏳</span> <span data-i18n="q21_label">一包吃多久？易受潮？</span></button>
+                    <button class="q-btn" data-i18n-key="q12"><span class="icon">🚚</span> <span data-i18n="q12_label">发货时间？省内时效？</span></button>
+                    <button class="q-btn" data-i18n-key="q16"><span class="icon">📮</span> <span data-i18n="q16_label">发什么快递？</span></button>
+                    <button class="q-btn" data-i18n-key="q11"><span class="icon">⚖️</span> <span data-i18n="q11_label">净重多少？几条？</span></button>
+                </div>
+            </div>
+
+            <!-- 分类4：食用搭配与产地 -->
+            <div class="category-block">
+                <div class="category-title"><span>🌾</span> <span data-i18n="cat4">食用搭配 · 产地 · 工艺</span></div>
+                <div class="question-grid">
+                    <button class="q-btn" data-i18n-key="q22"><span class="icon">🥛</span> <span data-i18n="q22_label">能搭牛奶酸奶吗？</span></button>
+                    <button class="q-btn" data-i18n-key="q23"><span class="icon">🍳</span> <span data-i18n="q23_label">早餐替代面包？</span></button>
+                    <button class="q-btn" data-i18n-key="q17"><span class="icon">📍</span> <span data-i18n="q17_label">只用英德红薯？</span></button>
+                    <button class="q-btn" data-i18n-key="q18"><span class="icon">🔥</span> <span data-i18n="q18_label">三蒸三晒是自然晾晒？</span></button>
+                    <button class="q-btn" data-i18n-key="q13"><span class="icon">💰</span> <span data-i18n="q13_label">多买有优惠吗？</span></button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== 其他问题提交 ===== -->
+        <div class="other-question-box">
+            <div class="label-wrap">
+                <span>✍️</span> <span data-i18n="ai_other_title">没找到您的问题？提交给管理者，我们会尽快回复您</span>
+            </div>
+            <input type="text" class="other-input" id="otherQuestionInput" data-i18n="ai_placeholder" placeholder="请输入您想咨询的问题…">
+            <button class="submit-other-btn" id="submitOtherBtn">
+                <span>📨</span> <span data-i18n="ai_submit">提交问题</span>
+            </button>
+            <span id="submitFeedback" class="toast-message" style="display: none;">已收到！</span>
+        </div>
+
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <div class="footer-note">
+        <span data-i18n="footer_place">英德 · 北江之畔</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan1">好山好水育好薯</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan2">乡村振兴 · 薯香万家</span>
+    </div>
+
+    <!-- ===== 多语言 + 交互脚本 ===== -->
+    <script>
+        // ============================================================
+        // 完整双语切换系统 - 所有文字全部翻译
+        // ============================================================
+
+        let currentLang = localStorage.getItem('siteLang') || 'zh';
+
+        const translations = {
+            // ===== 导航 =====
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_policy': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+
+            // ===== 页面标题 =====
+            'ai_title': { zh: '💻 智能小顾问 · 随时为您解答', en: '💻 AI Advisor · Here to Help' },
+            'ai_sub': { zh: '关于英德红薯的一切，点击问题或输入您想了解的', en: 'Everything about Yingde Sweet Potato. Click or type your question.' },
+            'ai_label': { zh: '🧑‍🌾 薯小英', en: '🧑‍🌾 Xiao Ying' },
+            'ai_welcome': { zh: '您好！我是英德红薯小顾问「薯小英」🌾<br>点击下方问题，或输入您想了解的内容。', en: 'Hello! I\'m Xiao Ying, your Yingde Sweet Potato advisor 🌾<br>Click a question below or type yours.' },
+
+            // ===== 分类标题 =====
+            'cat1': { zh: '🍠 口感 · 健康 · 适宜人群', en: '🍠 Texture · Health · Audience' },
+            'cat2': { zh: '📋 甜度 · 配料 · 添加剂', en: '📋 Sweetness · Ingredients · Additives' },
+            'cat3': { zh: '📦 保存 · 物流 · 包装', en: '📦 Storage · Shipping · Packaging' },
+            'cat4': { zh: '🌾 食用搭配 · 产地 · 工艺', en: '🌾 Pairing · Origin · Process' },
+
+            // ===== 其他 =====
+            'ai_other_title': { zh: '没找到您的问题？提交给管理者，我们会尽快回复您', en: 'Didn\'t find your question? Submit to us, we\'ll reply soon' },
+            'ai_placeholder': { zh: '请输入您想咨询的问题…', en: 'Enter your question…' },
+            'ai_submit': { zh: '提交问题', en: 'Submit' },
+            'footer_place': { zh: '英德 · 北江之畔', en: 'Yingde · Banks of Beijiang' },
+            'footer_slogan1': { zh: '好山好水育好薯', en: 'Good Land, Good Potato' },
+            'footer_slogan2': { zh: '乡村振兴 · 薯香万家', en: 'Rural Revitalization · Sweet Potato Aroma' },
+
+            // ===== 24个问答的标签、问题和答案 =====
+            'q1_label': { zh: '老人/小朋友能吃吗？', en: 'Elderly/Children can eat?' },
+            'q1_q': { zh: '家里老人和小朋友能吃这款红薯干吗？', en: 'Can elderly people and children eat this dried sweet potato?' },
+            'q1_a': { zh: '可以。三蒸三烘后口感软糯适中，不硬不硌牙，老人和3岁以上小朋友都能吃；撕开给小朋友更安全。', en: 'Yes. After three steams and three bakes, the texture is soft and chewy, not hard. Elderly and children over 3 years old can eat it.' },
+
+            'q2_label': { zh: '甜度高吗？适合不喜甜？', en: 'Is it sweet? Suitable for non-sweet?' },
+            'q2_q': { zh: '不爱吃甜食，这款红薯干甜度高不高？适合入手吗？', en: 'I don\'t like sweets. Is this dried sweet potato very sweet? Is it suitable?' },
+            'q2_a': { zh: '适合。甜味只来自红薯自身糖分，不额外加糖，属于自然清甜，不是齁甜型。', en: 'Suitable. The sweetness comes only from the sweet potato itself, no added sugar. It\'s naturally sweet, not cloying.' },
+
+            'q3_label': { zh: '牙口不好能吃吗？', en: 'Can people with bad teeth eat it?' },
+            'q3_q': { zh: '牙口不好的长辈吃着会不会费劲？', en: 'Will it be difficult for elderly with bad teeth to eat?' },
+            'q3_a': { zh: '不会。经过三蒸三烘，口感软糯带一点点嚼劲，不是硬脆款，牙口不好的长辈也能轻松咀嚼。', en: 'No. After three steams and three bakes, it\'s soft and chewy with a little texture, not hard and crispy.' },
+
+            'q4_label': { zh: '有无额外加糖？', en: 'Is there added sugar?' },
+            'q4_q': { zh: '不喜欢齁甜零食，这款有没有额外加糖？', en: 'I don\'t like overly sweet snacks. Does this have added sugar?' },
+            'q4_a': { zh: '没有。配料表只有红薯，0添加糖、0香精、0色素、0防腐剂。', en: 'No. The ingredient list is only sweet potato. 0 added sugar, 0 flavors, 0 colors, 0 preservatives.' },
+
+            'q5_label': { zh: '小朋友粘牙吗？', en: 'Does it stick to teeth for kids?' },
+            'q5_q': { zh: '小朋友吃会不会粘牙，好咀嚼吗？', en: 'Will it stick to children\'s teeth? Is it easy to chew?' },
+            'q5_a': { zh: '不粘牙，软糯好咬。建议给低龄孩子撕成小条再吃。', en: 'Doesn\'t stick to teeth, soft and easy to chew. Suggest tearing into small strips for young children.' },
+
+            'q6_label': { zh: '控糖人群能吃吗？', en: 'Can sugar-control people eat it?' },
+            'q6_q': { zh: '甜度清淡吗，控糖人群可以吃吗？', en: 'Is the sweetness light? Can people controlling sugar intake eat it?' },
+            'q6_a': { zh: '甜度属于红薯自然清甜，不重口。控糖人群可适量吃，但不建议一次吃多。', en: 'The sweetness is natural, not heavy. Sugar-control people can eat in moderation.' },
+
+            'q7_label': { zh: '很甜吗？加糖没？', en: 'Very sweet? Added sugar?' },
+            'q7_q': { zh: '吃起来会不会很甜，有没有额外加糖？', en: 'Will it be very sweet? Is there added sugar?' },
+            'q7_a': { zh: '不齁甜，没有额外加糖，甜味全部来自英德红薯本身糖分。', en: 'Not cloyingly sweet. No added sugar. All sweetness comes from Yingde sweet potato itself.' },
+
+            'q8_label': { zh: '软硬程度？牙口不好？', en: 'Texture? For bad teeth?' },
+            'q8_q': { zh: '红薯干软硬程度怎么样，牙口不好能吃吗？', en: 'How is the texture? Can people with bad teeth eat it?' },
+            'q8_a': { zh: '软糯为主，带一点韧性。牙口不好可以吃，建议小口慢嚼。', en: 'Mainly soft and chewy with a little texture. People with bad teeth can eat it, suggest small bites.' },
+
+            'q9_label': { zh: '配料只有红薯？', en: 'Ingredients only sweet potato?' },
+            'q9_q': { zh: '配料表只有红薯吗，有没有防腐剂？', en: 'Is the ingredient list only sweet potato? Are there preservatives?' },
+            'q9_a': { zh: '对，配料表只有红薯，不添加防腐剂、香精、色素。', en: 'Yes, only sweet potato. No preservatives, flavors, or colors added.' },
+
+            'q10_label': { zh: '开封后能放多久？', en: 'How long after opening?' },
+            'q10_q': { zh: '拆开包装能存放多久？怎么保存更好？', en: 'How long can it be stored after opening? How to store better?' },
+            'q10_a': { zh: '开封后建议密封拉链袋封好，阴凉干燥处可放7–15天；更推荐冷藏，口感保持更好。', en: 'Seal the zipper bag after opening. Can store 7-15 days in a cool dry place; refrigeration is better.' },
+
+            'q11_label': { zh: '净重多少？几条？', en: 'Net weight? How many pieces?' },
+            'q11_q': { zh: '一包净重多少，大概有多少条？', en: 'What is the net weight per pack? How many pieces?' },
+            'q11_a': { zh: '常规包装250g / 500g，条数因红薯粗细不同，约8–15条左右。', en: 'Regular packaging 250g / 500g. Number of pieces varies, about 8-15 pieces.' },
+
+            'q12_label': { zh: '发货时间？省内时效？', en: 'Shipping time? Province delivery?' },
+            'q12_q': { zh: '下单后多久可以发货？省内几天能收到？', en: 'How long to ship after ordering? How many days within the province?' },
+            'q12_a': { zh: '通常48小时内发货，省内一般1–3天送达（具体以快递为准）。', en: 'Usually ships within 48 hours. Province delivery 1-3 days (subject to courier).' },
+
+            'q13_label': { zh: '多买有优惠吗？', en: 'Discount for bulk purchase?' },
+            'q13_q': { zh: '多买有没有优惠组合套餐？', en: 'Are there discount combo packages for bulk purchase?' },
+            'q13_a': { zh: '有，店铺通常设置2包 / 5包组合更划算，具体以拍下页面为准。', en: 'Yes, usually 2-pack / 5-pack combos are more cost-effective. Check the product page for details.' },
+
+            'q14_label': { zh: '减脂期能吃吗？', en: 'Can eat during fat loss?' },
+            'q14_q': { zh: '减脂期能吃吗？', en: 'Can I eat this during fat loss period?' },
+            'q14_a': { zh: '可以。纯红薯制作，无油无添加糖，是优质碳水零食，但减脂期建议控制量。', en: 'Yes. Made from pure sweet potato, no oil, no added sugar. Good carb snack, but control portion size.' },
+
+            'q15_label': { zh: '不爱甜选紫薯还是红薯？', en: 'Purple or sweet potato for non-sweet?' },
+            'q15_q': { zh: '不怎么爱吃甜的话建议拍紫薯干还是红薯干？', en: 'If I don\'t like sweets, should I buy purple potato or sweet potato?' },
+            'q15_a': { zh: '建议紫薯干，甜度通常比红薯干更低一些，更清淡。', en: 'Recommend purple potato, it\'s usually less sweet and lighter.' },
+
+            'q16_label': { zh: '发什么快递？', en: 'Which courier?' },
+            'q16_q': { zh: '拍下发什么快递呢？', en: 'Which courier do you use for shipping?' },
+            'q16_a': { zh: '常用中通 / 圆通 / 韵达随机发出，具体以实际物流为准。', en: 'Usually ZTO / YTO / Yunda randomly. Subject to actual logistics.' },
+
+            'q17_label': { zh: '只用英德红薯？', en: 'Only Yingde sweet potato?' },
+            'q17_q': { zh: '只用英德本地红薯制作的吗？', en: 'Is it made only with locally grown Yingde sweet potatoes?' },
+            'q17_a': { zh: '是的，选用粤北山区英德新鲜红薯制作，产地明确。', en: 'Yes, made from fresh Yingde sweet potatoes from the northern Guangdong mountains.' },
+
+            'q18_label': { zh: '三蒸三晒是自然晾晒？', en: 'Three steams & suns = natural drying?' },
+            'q18_q': { zh: '三蒸三晒是纯自然晾晒，没有烘干加工吗？', en: 'Is "three steams and three suns" purely natural drying without oven processing?' },
+            'q18_a': { zh: '实际是三蒸三烘，不是纯露天晾晒，更干净卫生，口感也更稳定。', en: 'Actually it\'s three steams and three bakes, not purely outdoor drying. It\'s cleaner and more stable.' },
+
+            'q19_label': { zh: '配料只有红薯？添加剂？', en: 'Only sweet potato? Additives?' },
+            'q19_q': { zh: '配料表里只有红薯吗，有无添加剂？', en: 'Is the ingredient list only sweet potato? Any additives?' },
+            'q19_a': { zh: '只有红薯，无添加剂。', en: 'Only sweet potato, no additives.' },
+
+            'q20_label': { zh: '开封后需冷藏吗？', en: 'Need refrigeration after opening?' },
+            'q20_q': { zh: '开封之后需要冷藏保存吗？', en: 'Does it need refrigeration after opening?' },
+            'q20_a': { zh: '建议密封后冷藏，既能保持软糯口感，也不易变质。', en: 'Recommend sealing and refrigerating to maintain texture and prevent spoilage.' },
+
+            'q21_label': { zh: '一包吃多久？易受潮？', en: 'How long per pack? Easy to get damp?' },
+            'q21_q': { zh: '一包大概能吃多久，容易受潮吗？', en: 'How long does a pack last? Is it easy to get damp?' },
+            'q21_a': { zh: '看个人食用量，一般3–5天；密封拉链袋+干燥保存不易受潮。', en: 'Depends on consumption, usually 3-5 days. Sealed zipper bag + dry storage.' },
+
+            'q22_label': { zh: '能搭牛奶酸奶吗？', en: 'Can pair with milk/yogurt?' },
+            'q22_q': { zh: '搭配牛奶、酸奶一起吃合适吗？', en: 'Is it suitable to eat with milk or yogurt?' },
+            'q22_a': { zh: '非常合适。红薯干撕小块泡牛奶或拌酸奶，是很健康的吃法。', en: 'Very suitable. Tear into small pieces and soak in milk or mix with yogurt.' },
+
+            'q23_label': { zh: '早餐替代面包？', en: 'Replace bread for breakfast?' },
+            'q23_q': { zh: '早餐可以替代面包当主食吗？', en: 'Can it replace bread as breakfast staple?' },
+            'q23_a': { zh: '可以当部分主食替代，建议搭配鸡蛋、牛奶，营养更均衡。', en: 'Can be a partial staple replacement. Suggest pairing with eggs and milk for balanced nutrition.' },
+
+            'q24_label': { zh: '减脂加餐吃多少？', en: 'How much for fat-loss snack?' },
+            'q24_q': { zh: '减脂加餐一次吃多少合适？', en: 'How much is appropriate for a fat-loss snack?' },
+            'q24_a': { zh: '建议一次1–2小条（约30–50g），既解馋又不过量。', en: 'Suggest 1-2 small pieces (about 30-50g) to satisfy cravings without overeating.' }
+        };
+
+        // ============================================================
+        // 翻译执行
+        // ============================================================
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+
+            const langLabel = document.getElementById('langLabel');
+            if (langLabel) {
+                langLabel.textContent = lang === 'zh' ? '中文' : 'English';
+            }
+
+            // 更新所有 data-i18n 元素
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[key][lang];
+                    } else {
+                        el.innerHTML = translations[key][lang];
+                    }
+                }
+            });
+
+            // 更新所有问题按钮的标签、问题、答案
+            document.querySelectorAll('.q-btn').forEach(btn => {
+                const key = btn.dataset.i18nKey;
+                if (key) {
+                    const qKey = key + '_q';
+                    const aKey = key + '_a';
+                    const labelKey = key + '_label';
+                    // 更新问题文本（点击时发送）
+                    if (translations[qKey] && translations[qKey][lang]) {
+                        btn.dataset.question = translations[qKey][lang];
+                    }
+                    // 更新答案文本
+                    if (translations[aKey] && translations[aKey][lang]) {
+                        btn.dataset.answer = translations[aKey][lang];
+                    }
+                    // 更新按钮上显示的文字
+                    const labelSpan = btn.querySelector('span:last-child');
+                    if (labelSpan && translations[labelKey] && translations[labelKey][lang]) {
+                        labelSpan.textContent = translations[labelKey][lang];
+                    }
+                }
+            });
+
+            // 更新聊天框中的欢迎消息（如果有动态内容需要更新）
+            // 注意：已经通过 data-i18n 更新了
+
+            document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+        }
+
+        // ============================================================
+        // 交互脚本
+        // ============================================================
+        (function() {
+            const chatDisplay = document.getElementById('chatDisplay');
+            const otherInput = document.getElementById('otherQuestionInput');
+            const submitBtn = document.getElementById('submitOtherBtn');
+            const feedback = document.getElementById('submitFeedback');
+
+            function getBotLabel() {
+                const lang = currentLang || 'zh';
+                return lang === 'zh' ? '🧑‍🌾 薯小英' : '🧑‍🌾 Xiao Ying';
+            }
+
+            function getUserLabel() {
+                const lang = currentLang || 'zh';
+                return lang === 'zh' ? '👤 您' : '👤 You';
+            }
+
+            function addMessage(text, sender) {
+                sender = sender || 'bot';
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'chat-msg ' + sender;
+                const label = document.createElement('span');
+                label.className = 'label';
+                label.textContent = sender === 'bot' ? getBotLabel() : getUserLabel();
+                msgDiv.appendChild(label);
+                const textNode = document.createTextNode(text);
+                msgDiv.appendChild(textNode);
+                chatDisplay.appendChild(msgDiv);
+                chatDisplay.scrollTop = chatDisplay.scrollHeight;
+            }
+
+            function handleQuestionClick(e) {
+                const btn = e.currentTarget;
+                const question = btn.dataset.question;
+                const answer = btn.dataset.answer;
+                if (question && answer) {
+                    addMessage(question, 'user');
+                    setTimeout(function() {
+                        addMessage(answer, 'bot');
+                    }, 350);
+                }
+            }
+
+            document.querySelectorAll('.q-btn').forEach(function(btn) {
+                btn.addEventListener('click', handleQuestionClick);
+            });
+
+            function submitOtherQuestion() {
+                const rawQuestion = otherInput.value.trim();
+                const lang = currentLang || 'zh';
+                if (rawQuestion === '') {
+                    feedback.style.display = 'inline-block';
+                    feedback.textContent = lang === 'zh' ? '⚠️ 请先输入问题' : '⚠️ Please enter a question';
+                    feedback.style.color = '#a5513a';
+                    feedback.style.background = '#fce8e0';
+                    setTimeout(function() { feedback.style.display = 'none'; }, 2000);
+                    return;
+                }
+
+                addMessage(rawQuestion, 'user');
+                const reply = lang === 'zh'
+                    ? '✅ 感谢您的提问！问题已提交给管理者，我们会在1个工作日内回应。'
+                    : '✅ Thank you! Your question has been submitted. We\'ll respond within 1 working day.';
+
+                setTimeout(function() { addMessage(reply, 'bot'); }, 350);
+                otherInput.value = '';
+
+                feedback.style.display = 'inline-block';
+                feedback.textContent = lang === 'zh' ? '📬 提交成功！' : '📬 Submitted!';
+                feedback.style.color = '#2d5a2a';
+                feedback.style.background = '#e3efda';
+                setTimeout(function() { feedback.style.display = 'none'; }, 3000);
+            }
+
+            submitBtn.addEventListener('click', submitOtherQuestion);
+            otherInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') { e.preventDefault(); submitOtherQuestion(); }
+            });
+        })();
+
+        // ============================================================
+        // 初始化
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有按钮设置默认的中文问题和答案
+            document.querySelectorAll('.q-btn').forEach(btn => {
+                const key = btn.dataset.i18nKey;
+                if (key) {
+                    if (translations[key + '_q']) {
+                        btn.dataset.question = translations[key + '_q']['zh'];
+                    }
+                    if (translations[key + '_a']) {
+                        btn.dataset.answer = translations[key + '_a']['zh'];
+                    }
+                }
+            });
+            applyLanguage(currentLang);
+        });
+
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+    </script>
+
+</body>
+</html>

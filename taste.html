@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英德红薯 · 口感味道</title>
+    <style>
+        /* ===== 全局重置 & 导航 (完全复刻 index.html) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #fcf6ed;
+        }
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 头部导航 ===== */
+        .header {
+            background: #6b3f2b;
+            color: #fff;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 a {
+            color: #f5d6b3;
+            font-size: 28px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .nav ul li a {
+            color: #f5e3d4;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            border-bottom-color: #f5b183;
+            color: #ffdbb5;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #8b5a3e;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #b58463;
+            user-select: none;
+        }
+        .lang-switch:hover {
+            background: #a06f50;
+        }
+        .lang-icon {
+            font-size: 20px;
+        }
+
+        /* ===== 口感味道页面专属样式 ===== */
+        .taste-page {
+            max-width: 1200px;
+            margin: 30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+        .page-title h2 {
+            font-size: 34px;
+            color: #5a3e2b;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+        .page-title p {
+            color: #8b6b4f;
+            font-size: 16px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== 口感总览 - 左右布局（左文字 + 右图片，正方形+羽化） ===== */
+        .taste-hero {
+            background: linear-gradient(145deg, #fffbf7, #f5ede4);
+            border-radius: 32px;
+            padding: 28px 32px;
+            border: 1px solid #f0dcc8;
+            box-shadow: 0 8px 24px rgba(90, 50, 20, 0.06);
+            margin-bottom: 36px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 左侧文字内容 */
+        .taste-hero-left {
+            flex: 1 1 360px;
+        }
+        .taste-hero-left .big-icon {
+            font-size: 56px;
+            line-height: 1;
+        }
+        .taste-hero-left h3 {
+            font-size: 26px;
+            color: #3d2819;
+            margin: 6px 0 4px;
+            font-weight: 700;
+        }
+        .taste-hero-left .sub {
+            color: #8b6b4f;
+            font-size: 15px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .taste-hero-left .flavor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .taste-hero-left .flavor-tags span {
+            background: rgba(255,255,255,0.6);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #4d2e1e;
+            border: 1px solid #e6dccc;
+        }
+
+        /* ===== 右侧图片 - 正方形 + 边缘羽化（无圆形裁剪） ===== */
+        .taste-hero-right {
+            flex: 0 0 200px;
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(90, 50, 20, 0.10);
+            background: transparent;
+        }
+        /* 图片完整显示，不裁剪 */
+        .taste-hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 1;
+            border-radius: 16px;
+            background: transparent;
+        }
+        /* 边缘羽化遮罩 - 径向渐变实现羽化（正方形） */
+        .taste-hero-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 2;
+            border-radius: 16px;
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(252, 246, 237, 0.1) 70%, rgba(252, 246, 237, 0.92) 100%);
+            transition: background 0.4s ease;
+        }
+        /* 悬停时羽化减弱 */
+        .taste-hero-right:hover::after {
+            background: radial-gradient(ellipse at center, transparent 60%, rgba(252, 246, 237, 0.05) 80%, rgba(252, 246, 237, 0.4) 100%);
+        }
+
+        /* ===== 产品风味卡片 - 四个一列，正方形图片 ===== */
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-bottom: 36px;
+        }
+        .flavor-card {
+            background: #fffbf7;
+            border-radius: 24px;
+            padding: 28px 32px;
+            border: 1px solid #f0dcc8;
+            box-shadow: 0 6px 18px rgba(90, 50, 20, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 28px;
+        }
+        .flavor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(90, 50, 20, 0.10);
+        }
+
+        /* 图片容器 - 正方形 */
+        .flavor-card .img-wrap {
+            flex: 0 0 180px;
+            width: 180px;
+            height: 180px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #e9ddd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e6dccc;
+            flex-shrink: 0;
+        }
+        .flavor-card .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* 图片占位 */
+        .flavor-card .img-wrap .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 52px;
+            color: #8b6b4f;
+            background: linear-gradient(135deg, #f3ebe2, #e6d6c4);
+        }
+        .flavor-card .img-wrap .placeholder span {
+            font-size: 13px;
+            margin-top: 4px;
+            background: rgba(90, 62, 43, 0.08);
+            padding: 2px 14px;
+            border-radius: 30px;
+        }
+
+        /* 内容区 */
+        .flavor-card .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .flavor-card .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+        }
+        .flavor-card .header .icon {
+            font-size: 28px;
+        }
+        .flavor-card .header h4 {
+            font-size: 20px;
+            color: #3d2819;
+            font-weight: 700;
+        }
+        .flavor-card .header .badge {
+            margin-left: auto;
+            background: #d9b382;
+            color: #2d1c0e;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+        .flavor-card .desc {
+            color: #4f3f30;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        .flavor-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .flavor-card .tags span {
+            background: #f5ede4;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #5a3826;
+            border: 1px solid #e6dccc;
+        }
+
+        /* ===== 口感分层展示 ===== */
+        .texture-section {
+            background: linear-gradient(135deg, #f8f2ea, #efe6db);
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+            border: 1px solid #e6dccc;
+        }
+        .texture-section h3 {
+            font-size: 20px;
+            color: #3d2819;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .texture-section h3 span {
+            font-size: 28px;
+        }
+        .texture-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .texture-step {
+            background: rgba(255,255,255,0.6);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: center;
+            border: 1px solid #e6dccc;
+            backdrop-filter: blur(2px);
+        }
+        .texture-step .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: #b58a6b;
+        }
+        .texture-step .label {
+            font-weight: 600;
+            color: #3d2819;
+            margin: 4px 0 2px;
+        }
+        .texture-step .desc {
+            font-size: 13px;
+            color: #6b4f3a;
+        }
+
+        /* ===== 用户评价 & 工艺 ===== */
+        .review-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .review-card {
+            background: #fffbf7;
+            border-radius: 24px;
+            padding: 24px 28px;
+            border: 1px solid #f0dcc8;
+            box-shadow: 0 6px 18px rgba(90, 50, 20, 0.05);
+        }
+        .review-card h4 {
+            font-size: 18px;
+            color: #3d2819;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .review-card .quote {
+            font-style: italic;
+            color: #4f3f30;
+            line-height: 1.8;
+            font-size: 15px;
+            padding: 10px 16px;
+            background: #f8f4ec;
+            border-radius: 16px;
+            border-left: 4px solid #d9b382;
+            margin-bottom: 8px;
+        }
+        .review-card .quote .source {
+            font-style: normal;
+            font-size: 13px;
+            color: #8b6b4f;
+            display: block;
+            margin-top: 4px;
+        }
+        .review-card .tech-desc {
+            color: #4f3f30;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .review-card .tech-desc strong {
+            color: #6b3f2b;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer-note {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+            text-align: center;
+            color: #8b6b4f;
+            font-size: 15px;
+            letter-spacing: 1px;
+            border-top: 1px solid #e6dccc;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .flavor-card {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+            }
+            .flavor-card .img-wrap {
+                flex: 0 0 auto;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1/1;
+                max-width: 280px;
+                align-self: center;
+            }
+            .taste-hero {
+                flex-direction: column;
+                align-items: center;
+                padding: 24px 20px;
+                text-align: center;
+            }
+            .taste-hero-left {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .taste-hero-left .flavor-tags {
+                justify-content: center;
+            }
+            .taste-hero-right {
+                flex: 0 0 160px;
+                width: 160px;
+                height: 160px;
+            }
+            .review-section {
+                grid-template-columns: 1fr;
+            }
+            .texture-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 500px) {
+            .texture-steps {
+                grid-template-columns: 1fr;
+            }
+            .page-title h2 {
+                font-size: 24px;
+            }
+            .flavor-card {
+                padding: 16px;
+            }
+            .flavor-card .img-wrap {
+                max-width: 200px;
+            }
+            .flavor-card .header h4 {
+                font-size: 17px;
+            }
+            .flavor-card .desc {
+                font-size: 14px;
+            }
+            .taste-hero-left .big-icon {
+                font-size: 44px;
+            }
+            .taste-hero-right {
+                flex: 0 0 120px;
+                width: 120px;
+                height: 120px;
+            }
+            .taste-hero {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 头部导航 (完全复刻 index.html) ========== -->
+    <div class="header">
+        <div class="wrapper">
+            <div class="logo">
+                <h1><a href="./index.html">英德红薯</a></h1>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="./index.html" data-i18n="nav_home">🌾首页介绍</a></li>
+                    <li><a href="./company.html" data-i18n="nav_policy">🏠公司简介</a></li>
+                    <li><a href="./youth.html" data-i18n="nav_youth">🌟榜样青年</a></li>
+                    <li><a href="./adress.html" data-i18n="nav_origin">📍产地介绍</a></li>
+                    <li><a href="./produce.html" data-i18n="nav_process">🔧生产工艺</a></li>
+                    <li><a href="./taste.html" class="active" data-i18n="nav_taste">⭐口感评价</a></li>
+                    <li><a href="./game.html" data-i18n="nav_game">🎮用户游戏</a></li>
+                    <li><a href="./ai.html" data-i18n="nav_ai">💻智能体</a></li>
+                    <li><a href="./communicate.html" data-i18n="nav_contact">📞联系我们</a></li>
+                </ul>
+            </div>
+            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text" id="langLabel">中文</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 口感味道主体 ===== -->
+    <div class="taste-page">
+
+        <div class="page-title">
+            <h2 data-i18n="taste_title">⭐ 一口入魂 · 英德红薯风味志</h2>
+            <p data-i18n="taste_sub">从软糯到Q弹，从自然清甜到浓郁薯香，每一口都是英德山水的馈赠</p>
+        </div>
+
+        <!-- ===== 口感总览：左文字 + 右图片（正方形，完整显示，边缘羽化） ===== -->
+        <div class="taste-hero">
+            <!-- 左侧文字 -->
+            <div class="taste-hero-left">
+                <div class="big-icon">🍠</div>
+                <h3 data-i18n="hero_title">英德红薯 · 风味密码</h3>
+                <div class="sub" data-i18n="hero_sub">沙土地 · 山泉水 · 三蒸三晒</div>
+                <div class="flavor-tags">
+                    <span data-i18n="tag1">🌾 软糯 · 入口即化</span>
+                    <span data-i18n="tag2">💪 Q弹 · 嚼劲十足</span>
+                    <span data-i18n="tag3">🍯 清甜 · 自然不齁</span>
+                    <span data-i18n="tag4">✨ 0添加 · 纯红薯原香</span>
+                </div>
+            </div>
+
+            <!-- 右侧图片（正方形，边缘羽化，无圆形裁剪） -->
+            <div class="taste-hero-right">
+                <img src="images/hero.jpg" alt="英德红薯" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23dcc4b4%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22160%22 text-anchor=%22middle%22 fill=%225a3826%22 font-size=%2280%22%3E🍠%3C/text%3E%3C/svg%3E'">
+            </div>
+        </div>
+
+        <!-- ===== 四大产品风味卡片（四个一列，正方形图片） ===== -->
+        <div class="flavor-grid">
+
+            <!-- 产品1：核心爆品 · 红薯干 -->
+            <div class="flavor-card">
+                <div class="img-wrap">
+                    <img src="images/product1.jpg" alt="红薯干" onerror="this.parentElement.innerHTML='<div class=placeholder>🍠<span data-i18n=placeholder_text>插入图片</span></div>'">
+                </div>
+                <div class="info">
+                    <div class="header">
+                        <span class="icon">🍠</span>
+                        <h4 data-i18n="product1_title">核心爆品 · 红薯干</h4>
+                        <span class="badge" data-i18n="product1_badge">销量冠军</span>
+                    </div>
+                    <div class="desc" data-i18n="product1_desc">
+                        <strong>口感：</strong>软糯适中，带一点点嚼劲，咬开能看到绵密的薯肉纹理，红薯自身的糖分经过三蒸三晒后充分转化，甜而不腻。<br>
+                        <strong>风味：</strong>浓郁的烤红薯香气，入口是阳光晒透后的自然清甜，越嚼越香。
+                    </div>
+                    <div class="tags">
+                        <span data-i18n="p1_tag1">🍬 自然清甜</span>
+                        <span data-i18n="p1_tag2">👨‍👩‍👧‍👦 老少皆宜</span>
+                        <span data-i18n="p1_tag3">📦 复购率最高</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品2：女士最爱 · 紫薯干 -->
+            <div class="flavor-card">
+                <div class="img-wrap">
+                    <img src="images/product2.jpg" alt="紫薯干" onerror="this.parentElement.innerHTML='<div class=placeholder>💜<span data-i18n=placeholder_text>插入图片</span></div>'">
+                </div>
+                <div class="info">
+                    <div class="header">
+                        <span class="icon">💜</span>
+                        <h4 data-i18n="product2_title">女士最爱 · 紫薯干</h4>
+                        <span class="badge" data-i18n="product2_badge">花青素</span>
+                    </div>
+                    <div class="desc" data-i18n="product2_desc">
+                        <strong>口感：</strong>比红薯干更紧实一些，入口软糯中带着轻微的颗粒感，甜度比红薯干更低，更加清淡雅致。<br>
+                        <strong>风味：</strong>独特的紫薯香气，天然花青素赋予它深邃的紫色，口感绵密，适合追求健康与低糖的人群。
+                    </div>
+                    <div class="tags">
+                        <span data-i18n="p2_tag1">💜 天然花青素</span>
+                        <span data-i18n="p2_tag2">🍬 低糖清淡</span>
+                        <span data-i18n="p2_tag3">👩 健康女性首选</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品3：热卖新品 · 带皮小香薯 -->
+            <div class="flavor-card">
+                <div class="img-wrap">
+                    <img src="images/product3.jpg" alt="带皮小香薯" onerror="this.parentElement.innerHTML='<div class=placeholder>🌾<span data-i18n=placeholder_text>插入图片</span></div>'">
+                </div>
+                <div class="info">
+                    <div class="header">
+                        <span class="icon">🌾</span>
+                        <h4 data-i18n="product3_title">热卖新品 · 带皮小香薯</h4>
+                        <span class="badge" data-i18n="product3_badge">软糯香甜</span>
+                    </div>
+                    <div class="desc" data-i18n="product3_desc">
+                        <strong>口感：</strong>带皮蒸制后自然风干，咬下去软fufu的，能拉出细细的丝，带着点嚼劲又不费牙。<br>
+                        <strong>风味：</strong>红薯本身的蜜感被完整保留，甜得清爽不腻，吃完嘴里都是清新的薯香，果肉糯得像在吃天然甜品。
+                    </div>
+                    <div class="tags">
+                        <span data-i18n="p3_tag1">🍯 蜜感十足</span>
+                        <span data-i18n="p3_tag2">🦷 不费牙</span>
+                        <span data-i18n="p3_tag3">🎯 品质控首选</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品4：商超热卖 · 儿童红薯干 -->
+            <div class="flavor-card">
+                <div class="img-wrap">
+                    <img src="images/product4.jpg" alt="儿童红薯干" onerror="this.parentElement.innerHTML='<div class=placeholder>🧒<span data-i18n=placeholder_text>插入图片</span></div>'">
+                </div>
+                <div class="info">
+                    <div class="header">
+                        <span class="icon">🧒</span>
+                        <h4 data-i18n="product4_title">商超热卖 · 儿童红薯干</h4>
+                        <span class="badge" data-i18n="product4_badge">软糯便携</span>
+                    </div>
+                    <div class="desc" data-i18n="product4_desc">
+                        <strong>口感：</strong>专为儿童设计的软糯口感，几乎不需要咀嚼就能化开，不粘牙、不费劲，小条包装方便携带。<br>
+                        <strong>风味：</strong>温和的红薯甜味，没有额外添加糖，适合作为小朋友的健康零食，也是零食连锁店和商超的热门单品。
+                    </div>
+                    <div class="tags">
+                        <span data-i18n="p4_tag1">🧒 儿童友好</span>
+                        <span data-i18n="p4_tag2">📦 保质期长</span>
+                        <span data-i18n="p4_tag3">🏪 商超热卖</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== 口感分层 ===== -->
+        <div class="texture-section">
+            <h3><span>👅</span> <span data-i18n="texture_title">口感分层 · 三种享受</span></h3>
+            <div class="texture-steps">
+                <div class="texture-step">
+                    <div class="num">①</div>
+                    <div class="label" data-i18n="texture1_label">软糯型</div>
+                    <div class="desc" data-i18n="texture1_desc">蜜薯三蒸三晒，糯叽叽甜滋滋，入口即化，适合老人小孩</div>
+                </div>
+                <div class="texture-step">
+                    <div class="num">②</div>
+                    <div class="label" data-i18n="texture2_label">适中偏硬</div>
+                    <div class="desc" data-i18n="texture2_desc">嚼劲十足，甜度适中，一口下去瞬间回忆起小时候的味道</div>
+                </div>
+                <div class="texture-step">
+                    <div class="num">③</div>
+                    <div class="label" data-i18n="texture3_label">Q弹有嚼劲</div>
+                    <div class="desc" data-i18n="texture3_desc">外皮韧劲，内里湿润，像在吃固态红薯糖浆，能拉丝</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 用户评价 + 工艺解析 ===== -->
+        <div class="review-section">
+
+            <div class="review-card">
+                <h4 data-i18n="review_title">💬 真实用户 · 口感反馈</h4>
+                <div class="quote" data-i18n="review1">
+                    “我发誓这是我吃过最软！最糯！最不干巴的红薯干！真的能拉丝！外皮有点韧劲，里面是湿润糯唧唧的，像在吃固态红薯糖浆！不粘牙！”
+                    <span class="source" data-i18n="review1_source">—— 小红书用户 · 2025</span>
+                </div>
+                <div class="quote" data-i18n="review2">
+                    “口感绵密、甜而不腻。选用蜜薯制作，自身就带甜味，不加糖，配料表只有红薯，孕妇小孩都当零食吃。”
+                    <span class="source" data-i18n="review2_source">—— 英德波罗镇调研试吃</span>
+                </div>
+                <div class="quote" data-i18n="review3">
+                    “一口惊艳！完全颠覆了我对红薯干的刻板印象。它不是干巴巴的质地，咬下去Q弹软糯，每一口都是红薯的香甜，还不是甜掉牙的那种。”
+                    <span class="source" data-i18n="review3_source">—— 小红书用户 · 2025</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h4 data-i18n="tech_title">🔬 工艺 · 风味解密</h4>
+                <div class="tech-desc">
+                    <p data-i18n="tech1"><strong>🌱 沙土地 + 山泉水</strong><br>
+                    英德红薯种植在粤北沙土地，山泉水浇灌，昼夜温差大，非常有利于糖分积累。</p>
+                    <p data-i18n="tech2"><strong>🔥 古法三蒸三晒</strong><br>
+                    先蒸透锁住甜味，再摊开在竹匾上晒足太阳，反复3次，让糖分慢慢凝聚，吃起来才会软糯又有嚼劲。</p>
+                    <p data-i18n="tech3"><strong>📦 氮气锁鲜技术</strong><br>
+                    无需添加任何防腐剂，通过充氮工艺即可有效延长产品保质期，配合冷链包装保鲜技术，让产品在运输和储存过程中始终保持最佳口感。</p>
+                    <p data-i18n="tech4"><strong>🍠 纯红薯 · 0添加</strong><br>
+                    配料表只有红薯，不添加糖、香精、色素、防腐剂，吃的就是红薯本身的自然清甜。</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <div class="footer-note">
+        <span data-i18n="footer_place">英德 · 北江之畔</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan1">好山好水育好薯</span>
+        <span style="opacity:0.3;margin:0 10px;">|</span>
+        <span data-i18n="footer_slogan2">乡村振兴 · 薯香万家</span>
+    </div>
+
+    <!-- ===== 多语言切换脚本 ===== -->
+    <script>
+        // ============================================================
+        // 完整双语切换系统 - taste.html
+        // ============================================================
+
+        var currentLang = localStorage.getItem('siteLang') || 'zh';
+
+        var translations = {
+            // ===== 导航 =====
+            'nav_home': { zh: '🌾首页介绍', en: '🌾 Home' },
+            'nav_policy': { zh: '🏠公司简介', en: '🏠 Company' },
+            'nav_youth': { zh: '🌟榜样青年', en: '🌟 Youth Role Models' },
+            'nav_origin': { zh: '📍产地介绍', en: '📍 Origin' },
+            'nav_process': { zh: '🔧生产工艺', en: '🔧 Process' },
+            'nav_taste': { zh: '⭐口感评价', en: '⭐ Reviews' },
+            'nav_game': { zh: '🎮用户游戏', en: '🎮 Games' },
+            'nav_ai': { zh: '💻智能体', en: '💻 AI' },
+            'nav_contact': { zh: '📞联系我们', en: '📞 Contact' },
+
+            // ===== 页面标题 =====
+            'taste_title': { zh: '⭐ 一口入魂 · 英德红薯风味志', en: '⭐ Taste the Soul · Yingde Sweet Potato Flavor' },
+            'taste_sub': { zh: '从软糯到Q弹，从自然清甜到浓郁薯香，每一口都是英德山水的馈赠', en: 'From soft to chewy, from natural sweetness to rich aroma, every bite is a gift from Yingde' },
+
+            // ===== 口感总览 =====
+            'hero_title': { zh: '英德红薯 · 风味密码', en: 'Yingde Sweet Potato · Flavor Code' },
+            'hero_sub': { zh: '沙土地 · 山泉水 · 三蒸三晒', en: 'Sandy Soil · Spring Water · Three Steams & Suns' },
+            'tag1': { zh: '🌾 软糯 · 入口即化', en: '🌾 Soft · Melts in Mouth' },
+            'tag2': { zh: '💪 Q弹 · 嚼劲十足', en: '💪 Chewy · Full of Texture' },
+            'tag3': { zh: '🍯 清甜 · 自然不齁', en: '🍯 Sweet · Naturally Balanced' },
+            'tag4': { zh: '✨ 0添加 · 纯红薯原香', en: '✨ 0 Additives · Pure Sweet Potato Aroma' },
+
+            // ===== 产品1：红薯干 =====
+            'product1_title': { zh: '核心爆品 · 红薯干', en: 'Core Hit · Dried Sweet Potato' },
+            'product1_badge': { zh: '销量冠军', en: 'Sales Champion' },
+            'product1_desc': { zh: '<strong>口感：</strong>软糯适中，带一点点嚼劲，咬开能看到绵密的薯肉纹理，红薯自身的糖分经过三蒸三晒后充分转化，甜而不腻。<br><strong>风味：</strong>浓郁的烤红薯香气，入口是阳光晒透后的自然清甜，越嚼越香。', en: '<strong>Texture:</strong> Soft and chewy, with a bit of bounce. The natural sugar is fully converted after three steams and suns.<br><strong>Flavor:</strong> Rich roasted sweet potato aroma, naturally sweet and increasingly fragrant.' },
+            'p1_tag1': { zh: '🍬 自然清甜', en: '🍬 Natural Sweetness' },
+            'p1_tag2': { zh: '👨‍👩‍👧‍👦 老少皆宜', en: '👨‍👩‍👧‍👦 All Ages' },
+            'p1_tag3': { zh: '📦 复购率最高', en: '📦 Highest Repurchase' },
+
+            // ===== 产品2：紫薯干 =====
+            'product2_title': { zh: '女士最爱 · 紫薯干', en: 'Ladies\' Choice · Dried Purple Potato' },
+            'product2_badge': { zh: '花青素', en: 'Anthocyanins' },
+            'product2_desc': { zh: '<strong>口感：</strong>比红薯干更紧实一些，入口软糯中带着轻微的颗粒感，甜度比红薯干更低，更加清淡雅致。<br><strong>风味：</strong>独特的紫薯香气，天然花青素赋予它深邃的紫色，口感绵密，适合追求健康与低糖的人群。', en: '<strong>Texture:</strong> Firmer than sweet potato, with a slight grainy feel, lower sweetness.<br><strong>Flavor:</strong> Unique purple potato aroma, rich in anthocyanins, smooth and dense.' },
+            'p2_tag1': { zh: '💜 天然花青素', en: '💜 Natural Anthocyanins' },
+            'p2_tag2': { zh: '🍬 低糖清淡', en: '🍬 Low Sugar & Light' },
+            'p2_tag3': { zh: '👩 健康女性首选', en: '👩 Top Choice for Health' },
+
+            // ===== 产品3：带皮小香薯 =====
+            'product3_title': { zh: '热卖新品 · 带皮小香薯', en: 'Hot New · Skin-on Baby Sweet Potato' },
+            'product3_badge': { zh: '软糯香甜', en: 'Soft & Sweet' },
+            'product3_desc': { zh: '<strong>口感：</strong>带皮蒸制后自然风干，咬下去软fufu的，能拉出细细的丝，带着点嚼劲又不费牙。<br><strong>风味：</strong>红薯本身的蜜感被完整保留，甜得清爽不腻，吃完嘴里都是清新的薯香，果肉糯得像在吃天然甜品。', en: '<strong>Texture:</strong> Soft and fluffy with fine strands, chewy but not tough on teeth.<br><strong>Flavor:</strong> The honey-like sweetness is preserved, refreshing and not cloying.' },
+            'p3_tag1': { zh: '🍯 蜜感十足', en: '🍯 Honey Sweet' },
+            'p3_tag2': { zh: '🦷 不费牙', en: '🦷 Gentle on Teeth' },
+            'p3_tag3': { zh: '🎯 品质控首选', en: '🎯 Quality Choice' },
+
+            // ===== 产品4：儿童红薯干 =====
+            'product4_title': { zh: '商超热卖 · 儿童红薯干', en: 'Supermarket Hot · Kids\' Dried Sweet Potato' },
+            'product4_badge': { zh: '软糯便携', en: 'Soft & Portable' },
+            'product4_desc': { zh: '<strong>口感：</strong>专为儿童设计的软糯口感，几乎不需要咀嚼就能化开，不粘牙、不费劲，小条包装方便携带。<br><strong>风味：</strong>温和的红薯甜味，没有额外添加糖，适合作为小朋友的健康零食，也是零食连锁店和商超的热门单品。', en: '<strong>Texture:</strong> Designed for kids, soft and melts easily, no sticking to teeth.<br><strong>Flavor:</strong> Mild sweetness, no added sugar, healthy snack for children.' },
+            'p4_tag1': { zh: '🧒 儿童友好', en: '🧒 Kid-Friendly' },
+            'p4_tag2': { zh: '📦 保质期长', en: '📦 Long Shelf Life' },
+            'p4_tag3': { zh: '🏪 商超热卖', en: '🏪 Supermarket Hot' },
+
+            // ===== 图片占位 =====
+            'placeholder_text': { zh: '插入图片', en: 'Insert Image' },
+
+            // ===== 口感分层 =====
+            'texture_title': { zh: '口感分层 · 三种享受', en: 'Texture Layers · Three Experiences' },
+            'texture1_label': { zh: '软糯型', en: 'Soft Type' },
+            'texture1_desc': { zh: '蜜薯三蒸三晒，糯叽叽甜滋滋，入口即化，适合老人小孩', en: 'Three steams & suns, soft and sweet, melts in mouth, perfect for elderly & kids' },
+            'texture2_label': { zh: '适中偏硬', en: 'Medium Firm' },
+            'texture2_desc': { zh: '嚼劲十足，甜度适中，一口下去瞬间回忆起小时候的味道', en: 'Full of chew, moderate sweetness, brings back childhood memories' },
+            'texture3_label': { zh: 'Q弹有嚼劲', en: 'Chewy & Elastic' },
+            'texture3_desc': { zh: '外皮韧劲，内里湿润，像在吃固态红薯糖浆，能拉丝', en: 'Tough outside, moist inside, like solid sweet potato syrup, stretchy' },
+
+            // ===== 用户评价 =====
+            'review_title': { zh: '💬 真实用户 · 口感反馈', en: '💬 Real Users · Taste Feedback' },
+            'review1': { zh: '“我发誓这是我吃过最软！最糯！最不干巴的红薯干！真的能拉丝！外皮有点韧劲，里面是湿润糯唧唧的，像在吃固态红薯糖浆！不粘牙！”', en: '"I swear this is the softest! Chewiest! Least dry sweet potato I\'ve ever had! It really stretches! Not sticky on teeth!"' },
+            'review1_source': { zh: '—— 小红书用户 · 2025', en: '—— Xiaohongshu User · 2025' },
+            'review2': { zh: '“口感绵密、甜而不腻。选用蜜薯制作，自身就带甜味，不加糖，配料表只有红薯，孕妇小孩都当零食吃。”', en: '"Smooth texture, sweet but not cloying. Made with honey sweet potato, no added sugar, only sweet potato in the ingredient list."' },
+            'review2_source': { zh: '—— 英德波罗镇调研试吃', en: '—— Yingde Boluo Town Research' },
+            'review3': { zh: '“一口惊艳！完全颠覆了我对红薯干的刻板印象。它不是干巴巴的质地，咬下去Q弹软糯，每一口都是红薯的香甜，还不是甜掉牙的那种。”', en: '"One bite blew my mind! Completely changed my impression of dried sweet potato. It\'s not dry at all, chewy and soft."' },
+            'review3_source': { zh: '—— 小红书用户 · 2025', en: '—— Xiaohongshu User · 2025' },
+
+            // ===== 工艺解析 =====
+            'tech_title': { zh: '🔬 工艺 · 风味解密', en: '🔬 Craft · Flavor Revealed' },
+            'tech1': { zh: '<strong>🌱 沙土地 + 山泉水</strong><br>英德红薯种植在粤北沙土地，山泉水浇灌，昼夜温差大，非常有利于糖分积累。', en: '<strong>🌱 Sandy Soil + Spring Water</strong><br>Grown in northern Guangdong sandy soil, irrigated with spring water, large temperature difference favors sugar accumulation.' },
+            'tech2': { zh: '<strong>🔥 古法三蒸三晒</strong><br>先蒸透锁住甜味，再摊开在竹匾上晒足太阳，反复3次，让糖分慢慢凝聚，吃起来才会软糯又有嚼劲。', en: '<strong>🔥 Traditional Three Steams & Suns</strong><br>Steam to lock in sweetness, then sun-dry on bamboo trays, repeated 3 times.' },
+            'tech3': { zh: '<strong>📦 氮气锁鲜技术</strong><br>无需添加任何防腐剂，通过充氮工艺即可有效延长产品保质期，配合冷链包装保鲜技术，让产品在运输和储存过程中始终保持最佳口感。', en: '<strong>📦 Nitrogen Fresh-Keeping</strong><br>No preservatives needed, nitrogen filling extends shelf life, cold chain maintains best texture.' },
+            'tech4': { zh: '<strong>🍠 纯红薯 · 0添加</strong><br>配料表只有红薯，不添加糖、香精、色素、防腐剂，吃的就是红薯本身的自然清甜。', en: '<strong>🍠 Pure Sweet Potato · 0 Additives</strong><br>Only sweet potato in ingredients, no sugar, flavors, colors, or preservatives.' },
+
+            // ===== 页脚 =====
+            'footer_place': { zh: '英德 · 北江之畔', en: 'Yingde · Banks of Beijiang' },
+            'footer_slogan1': { zh: '好山好水育好薯', en: 'Good Land, Good Potato' },
+            'footer_slogan2': { zh: '乡村振兴 · 薯香万家', en: 'Rural Revitalization · Sweet Potato Aroma' }
+        };
+
+        // ============================================================
+        // 翻译执行
+        // ============================================================
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+
+            var langLabel = document.getElementById('langLabel');
+            if (langLabel) {
+                langLabel.textContent = lang === 'zh' ? '中文' : 'English';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang] !== undefined) {
+                    el.innerHTML = translations[key][lang];
+                }
+            });
+
+            document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
+        }
+
+        function toggleLanguage() {
+            var newLang = currentLang === 'zh' ? 'en' : 'zh';
+            applyLanguage(newLang);
+        }
+
+        // ============================================================
+        // 初始化
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            window.translations = translations;
+            window.currentLang = currentLang;
+            applyLanguage(currentLang);
+        });
+
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+        window.translations = translations;
+        window.currentLang = currentLang;
+    </script>
+
+</body>
+</html>
